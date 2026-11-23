@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 구조
 
-빌드·테스트·린트 도구가 없는 단일 파일 프로젝트입니다. git 저장소도 아닙니다.
+빌드·테스트·린트 도구가 없는 단일 파일 프로젝트입니다. git 저장소는 GitHub 비공개 저장소 `lilconan/conan-note`(main)에 올라가 있습니다.
 
 - `index.html` 하나에 스타일, 노트 데이터(`window.NOTES`), 화면 스크립트가 모두 들어 있습니다. 외부 `notes.js`로 분리하면 앱 미리보기와 로컬 파일에서 데이터를 읽지 못하므로 인라인을 유지합니다.
 - 화면에 보이는 카드는 세 출처를 합친 결과입니다.
