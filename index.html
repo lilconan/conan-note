@@ -1,0 +1,1863 @@
+<title>코난 노트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+  /* 흰 바탕 + 회색 단계(블랙 계열) 포인트, 소분류마다 아이콘·색. 폰은 목록 줄, 넓은 화면은 사이드바 + 카드 그리드 */
+  :root {
+    --bg: #ffffff;
+    --soft: #f2f3f5;
+    --card: #f6f7f9;
+    --text: #1b1d22;
+    --muted: #5b5f6a;
+    --faint: #6b707c;
+    --line: #e8e9ec;
+    --primary: #1b1d22;
+    --on-primary: #ffffff;
+    --scrim: rgba(18, 19, 22, .48);
+    --glass-strong: linear-gradient(135deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .4));
+    --glass-edge: inset 0 0 0 1px rgba(255, 255, 255, .65), inset 0 1px 0 rgba(255, 255, 255, .95);
+    --glass-on: rgba(27, 29, 34, .07);
+    --fade: rgba(255, 255, 255, .45);
+    --float: 0 6px 24px rgba(15, 15, 15, .09), 0 1px 3px rgba(15, 15, 15, .05);
+    --c-video-bg: #ffe4ea; --c-video-fg: #b4234a;
+    --c-browser-bg: #e1e9ff; --c-browser-fg: #2a4fc4;
+    --c-cube-bg: #fff4d6; --c-cube-fg: #8a5a00;
+    --c-local-bg: #e4f5ea; --c-local-fg: #1d7a40;
+    --c-design-bg: #f3ecfb; --c-design-fg: #6b2fb0;
+    --c-image-bg: #ffeedd; --c-image-fg: #a84c00;
+    --c-claude-bg: #eceef1; --c-claude-fg: #23262f;
+    --c-agent-bg: #dcf3fa; --c-agent-fg: #0b6584;
+    --c-web-bg: #e9e7ff; --c-web-fg: #4b3fc4;
+    --c-etc-bg: #eceef1; --c-etc-fg: #3a3d45;
+    --c-auto-bg: #d9f4ef; --c-auto-fg: #0f6b5c;
+    --c-shop-bg: #f3ebe2; --c-shop-fg: #7a4a22;
+    --c-content-bg: #fbe6f6; --c-content-fg: #a02486;
+    --c-health-bg: #edf6d6; --c-health-fg: #4d6b0c;
+    --c-char-bg: #e3eaf2; --c-char-fg: #34506e;
+    --c-deploy-bg: #dcefff; --c-deploy-fg: #155e9c;
+    --c-learn-bg: #ffe5e2; --c-learn-fg: #b3261e;
+    --c-ref-bg: #f0eedd; --c-ref-fg: #5f5a1e;
+    --font: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121316; --soft: #23262f; --card: #1b1d22; --text: #f4f5f6; --muted: #b1b5c3; --faint: #9da2ae;
+      --line: #2e313a; --primary: #f4f5f6; --on-primary: #121316; --scrim: rgba(0, 0, 0, .6);
+      --glass-strong: linear-gradient(135deg, rgba(60, 64, 76, .58), rgba(35, 38, 47, .34)); --fade: rgba(18, 19, 22, .45);
+      --glass-edge: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .18); --glass-on: rgba(255, 255, 255, .1);
+      --float: 0 6px 24px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .06);
+      --c-video-bg: #3d1a25; --c-video-fg: #ff9ab1; --c-browser-bg: #1a2547; --c-browser-fg: #9db8ff;
+      --c-cube-bg: #3a2c0c; --c-cube-fg: #ffd27a; --c-local-bg: #12321e; --c-local-fg: #7fe0a0;
+      --c-design-bg: #2d1b45; --c-design-fg: #d1aaff; --c-image-bg: #3b2210; --c-image-fg: #ffb57a;
+      --c-claude-bg: #2a2d35; --c-claude-fg: #e6e8ec; --c-agent-bg: #0f3340; --c-agent-fg: #7fd8f2;
+      --c-web-bg: #252047; --c-web-fg: #b4acff; --c-etc-bg: #2a2d35; --c-etc-fg: #d4d6d9;
+      --c-auto-bg: #0d3330; --c-auto-fg: #7fe3cf; --c-shop-bg: #33251a; --c-shop-fg: #e9bf96;
+      --c-content-bg: #3a1636; --c-content-fg: #f5a3e4; --c-health-bg: #26310e; --c-health-fg: #c6e67a;
+      --c-char-bg: #1c2836; --c-char-fg: #a9c2de;
+      --c-deploy-bg: #0f2a40; --c-deploy-fg: #8ec9ff; --c-learn-bg: #3d1714; --c-learn-fg: #ff9d93;
+      --c-ref-bg: #2c2a12; --c-ref-fg: #d9d28a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121316; --soft: #23262f; --card: #1b1d22; --text: #f4f5f6; --muted: #b1b5c3; --faint: #9da2ae;
+    --line: #2e313a; --primary: #f4f5f6; --on-primary: #121316; --scrim: rgba(0, 0, 0, .6);
+    --glass-strong: linear-gradient(135deg, rgba(60, 64, 76, .58), rgba(35, 38, 47, .34)); --fade: rgba(18, 19, 22, .45);
+    --glass-edge: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .18); --glass-on: rgba(255, 255, 255, .1);
+    --float: 0 6px 24px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .06);
+    --c-video-bg: #3d1a25; --c-video-fg: #ff9ab1; --c-browser-bg: #1a2547; --c-browser-fg: #9db8ff;
+    --c-cube-bg: #3a2c0c; --c-cube-fg: #ffd27a; --c-local-bg: #12321e; --c-local-fg: #7fe0a0;
+    --c-design-bg: #2d1b45; --c-design-fg: #d1aaff; --c-image-bg: #3b2210; --c-image-fg: #ffb57a;
+    --c-claude-bg: #2a2d35; --c-claude-fg: #e6e8ec; --c-agent-bg: #0f3340; --c-agent-fg: #7fd8f2;
+    --c-web-bg: #252047; --c-web-fg: #b4acff; --c-etc-bg: #2a2d35; --c-etc-fg: #d4d6d9;
+      --c-auto-bg: #0d3330; --c-auto-fg: #7fe3cf; --c-shop-bg: #33251a; --c-shop-fg: #e9bf96;
+      --c-content-bg: #3a1636; --c-content-fg: #f5a3e4; --c-health-bg: #26310e; --c-health-fg: #c6e67a;
+      --c-char-bg: #1c2836; --c-char-fg: #a9c2de;
+      --c-deploy-bg: #0f2a40; --c-deploy-fg: #8ec9ff; --c-learn-bg: #3d1714; --c-learn-fg: #ff9d93;
+      --c-ref-bg: #2c2a12; --c-ref-fg: #d9d28a;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); font-family: var(--font);
+    font-size: 15px; line-height: 1.55; letter-spacing: -0.01em; word-break: keep-all;
+  }
+  button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  svg { display: block; }
+
+  /* 소분류 색: 아이콘 칸 배경과 아이콘·글자 색 */
+  .c-video { --cbg: var(--c-video-bg); --cfg: var(--c-video-fg); }
+  .c-browser { --cbg: var(--c-browser-bg); --cfg: var(--c-browser-fg); }
+  .c-cube { --cbg: var(--c-cube-bg); --cfg: var(--c-cube-fg); }
+  .c-local { --cbg: var(--c-local-bg); --cfg: var(--c-local-fg); }
+  .c-design { --cbg: var(--c-design-bg); --cfg: var(--c-design-fg); }
+  .c-image { --cbg: var(--c-image-bg); --cfg: var(--c-image-fg); }
+  .c-claude { --cbg: var(--c-claude-bg); --cfg: var(--c-claude-fg); }
+  .c-agent { --cbg: var(--c-agent-bg); --cfg: var(--c-agent-fg); }
+  .c-web { --cbg: var(--c-web-bg); --cfg: var(--c-web-fg); }
+  .c-etc { --cbg: var(--c-etc-bg); --cfg: var(--c-etc-fg); }
+  .c-auto { --cbg: var(--c-auto-bg); --cfg: var(--c-auto-fg); }
+  .c-shop { --cbg: var(--c-shop-bg); --cfg: var(--c-shop-fg); }
+  .c-content { --cbg: var(--c-content-bg); --cfg: var(--c-content-fg); }
+  .c-health { --cbg: var(--c-health-bg); --cfg: var(--c-health-fg); }
+  .c-char { --cbg: var(--c-char-bg); --cfg: var(--c-char-fg); }
+  .c-deploy { --cbg: var(--c-deploy-bg); --cfg: var(--c-deploy-fg); }
+  .c-learn { --cbg: var(--c-learn-bg); --cfg: var(--c-learn-fg); }
+  .c-ref { --cbg: var(--c-ref-bg); --cfg: var(--c-ref-fg); }
+  .tile { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--cbg); color: var(--cfg); }
+  .tile svg { width: 20px; height: 20px; }
+  .tile.pend { background: var(--bg); color: var(--text); }
+
+  .logo { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--primary); color: var(--on-primary); }
+  .logo svg { width: 22px; height: 22px; }
+  .round { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 999px; background: var(--soft); color: var(--text); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 18px;
+    border: 0; border-radius: 90px; background: var(--primary); color: var(--on-primary); font-weight: 700; font-size: 14px; text-decoration: none;
+  }
+  .btn.sm { height: 32px; padding: 0 12px; font-size: 12px; }
+  .btn.lg { height: 54px; font-size: 16px; }
+  .btn.ghost { background: var(--bg); color: var(--text); box-shadow: inset 0 0 0 2px var(--line); }
+  .btn:disabled { opacity: .5; cursor: default; }
+
+  /* 레이아웃: 폰 기본, 761px 이상에서 사이드바 */
+  .app { min-height: 100vh; }
+  .side { display: none; }
+  /* 상단은 고정: 버튼은 반투명 유리, 뒤로는 블러가 아래로 갈수록 옅어지는 띠 */
+  .mtop {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15; isolation: isolate;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px max(12px, env(safe-area-inset-right, 0px)) 6px max(12px, env(safe-area-inset-left, 0px));
+  }
+  /* 점진 블러: 약한 블러(::before)가 넓게, 강한 블러(::after)가 가장자리 쪽에만 깔려서 위로 갈수록 더 흐려진다 */
+  .mtop::before, .mtop::after {
+    content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: calc(-1 * env(safe-area-inset-top, 0px)); pointer-events: none;
+  }
+  .mtop::before {
+    bottom: -40px;
+    background: linear-gradient(to bottom, var(--fade), transparent);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent); mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  }
+  .mtop::after {
+    bottom: 0;
+    -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent); mask-image: linear-gradient(to bottom, #000 30%, transparent);
+  }
+  /* 글래스모피즘: 반투명 그라데이션 + 강한 블러·채도 + 빛 받는 테두리(위쪽 하이라이트) + 옅은 그림자 */
+  .mtop .round, .capture, .tabbar {
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: blur(22px) saturate(190%); backdrop-filter: blur(22px) saturate(190%);
+    box-shadow: var(--glass-edge), var(--float);
+  }
+  .mtop .logo { box-shadow: var(--float); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 16; background: var(--fade); }
+  .main { padding: 0 max(20px, env(safe-area-inset-right, 0px)) 170px max(20px, env(safe-area-inset-left, 0px)); min-width: 0; }
+  .toolbar { display: none; gap: 12px; align-items: center; margin: 4px 0 14px; }
+  .show-search .toolbar { display: flex; }
+  /* 검색이 열리면 버튼 아이콘이 X로 바뀌어 "닫으면 검색이 지워진다"는 걸 보여 준다 */
+  #searchBtn .ic-close, .show-search #searchBtn .ic-open { display: none; }
+  .show-search #searchBtn .ic-close { display: block; }
+  .search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-radius: 90px; background: var(--soft); color: var(--muted); }
+  /* 16px 미만이면 iPhone Safari가 포커스할 때 화면을 확대한다 */
+  .search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font-size: 16px; outline: none; }
+  .add-btn { display: none; }
+  .chips-row { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0 5px; margin: 0 -4px; scrollbar-width: none; }
+  .chip-btn { flex: none; height: 36px; padding: 0 14px; border: 0; border-radius: 90px; background: var(--soft); color: var(--muted); font-size: 13px; font-weight: 500; }
+  .chip-btn.on { background: var(--primary); color: var(--on-primary); font-weight: 700; }
+  .notice { background: var(--soft); border-radius: 14px; padding: 10px 14px; font-size: 13.5px; margin: 10px 0; }
+  .meta-line { display: none; color: var(--muted); font-size: 13px; margin: 0 0 4px; }
+  .tags { display: flex; gap: 6px; overflow-x: auto; padding: 5px 0; margin: 0 -4px; scrollbar-width: none; }
+  /* 칩은 보이는 높이보다 위아래 5px씩 넓게 눌리도록 해서 터치 영역을 44px 안팎으로 맞춘다(줄의 위아래 여백 5px 안에서) */
+  .chip-btn, .tag { position: relative; }
+  .chip-btn::after, .tag::after { content: ""; position: absolute; inset: -5px 0; }
+  .tag { flex: none; height: 34px; padding: 0 12px; border: 0; border-radius: 90px; background: var(--bg); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); font-size: 12px; }
+  .tag::before { content: "#"; }
+  .tag.on { background: var(--primary); color: var(--on-primary); box-shadow: none; font-weight: 700; }
+
+  .pending { display: flex; flex-direction: column; gap: 10px; margin: 12px 0 6px; padding: 14px 14px 10px 16px; border-radius: 20px; background: var(--soft); }
+  .pending-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pending-head strong { font-size: 13px; }
+  .pending-hint { margin: -4px 0 0; font-size: 12px; color: var(--muted); }
+
+  .group-label { margin: 22px 0 14px; font-size: 16px; line-height: 22px; font-weight: 700; }
+  .note {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-areas: "tile body time";
+    column-gap: 14px; align-items: start; padding: 2px 0; margin-bottom: 18px; color: inherit; text-decoration: none; border-radius: 12px;
+  }
+  .pending .note { margin-bottom: 4px; padding: 4px 0; }
+  .note .tile { grid-area: tile; }
+  .note-body { grid-area: body; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .note-name { font-size: 15px; line-height: 21px; font-weight: 700; overflow-wrap: anywhere; }
+  .note-hook { font-size: 13px; line-height: 19px; color: var(--muted); }
+  .note-meta { font-size: 12px; line-height: 17px; color: var(--faint); }
+  .note-meta .cat-txt { color: var(--cfg); font-weight: 600; }
+  .note-time { grid-area: time; font-size: 11px; line-height: 21px; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .empty { color: var(--muted); padding: 60px 0; text-align: center; }
+
+  /* 홈: 요약 대시보드. 홈에서는 목록 영역(칩·정리 전·태그·목록)을 숨긴다 */
+  .is-home .chips-row, .is-home #pending, .is-home #tags, .is-home .meta-line, .is-home #list { display: none; }
+  .home { display: flex; flex-direction: column; gap: 22px; padding-top: 8px; }
+  .brief { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 24px; background: var(--card); }
+  .brief-label { margin: 0; font-size: 12px; font-weight: 600; color: var(--faint); letter-spacing: 0.02em; }
+  .brief-head { margin: 0; font-size: 23px; line-height: 31px; letter-spacing: -0.02em; text-wrap: balance; }
+  .brief-body { margin: 0; font-size: 15px; line-height: 25px; color: var(--muted); }
+  .brief-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+  .brief-stats span { display: inline-flex; align-items: baseline; gap: 4px; height: 30px; padding: 0 12px; border-radius: 90px; background: var(--bg); font-size: 12px; line-height: 30px; color: var(--muted); }
+  .brief-stats b { font-size: 14px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .themes { display: flex; flex-direction: column; gap: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .theme h3, .next h3 { margin: 0 0 4px; font-size: 15px; line-height: 21px; }
+  .theme p { margin: 0 0 10px; font-size: 14px; line-height: 22px; color: var(--muted); }
+  .theme-notes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mini { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 5px; border-radius: 90px; background: var(--bg); color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600; }
+  .mini .tile { width: 26px; height: 26px; border-radius: 999px; }
+  .mini .tile svg { width: 14px; height: 14px; }
+  .next { padding-top: 16px; border-top: 1px solid var(--line); }
+  .next h3 { margin-bottom: 8px; }
+  .next ol { margin: 0; padding: 0; list-style: none; counter-reset: next; display: flex; flex-direction: column; gap: 6px; }
+  .next li { counter-increment: next; display: flex; gap: 10px; font-size: 14px; line-height: 22px; }
+  .next li::before { content: counter(next); flex: none; width: 22px; height: 22px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-size: 11px; font-weight: 700; line-height: 22px; text-align: center; }
+  .next a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+  .brief-foot { margin: 0; font-size: 12px; color: var(--faint); }
+  .home-cols, .home-col { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+  .home .pending { margin: 0; }
+  .home-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .home .group-label { margin: 0; }
+  .more { flex: none; height: 44px; margin: -10px 0; padding: 0 2px; border: 0; background: none; color: var(--muted); font-size: 13px; font-weight: 500; }
+  .pending .more { align-self: flex-start; margin: -6px 0 -4px; }
+  .cat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cat-tile { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px 8px 8px; border: 0; border-radius: 16px; background: var(--card); text-align: left; }
+  .cat-tile .tile { width: 36px; height: 36px; border-radius: 11px; }
+  .cat-tile .tile svg { width: 18px; height: 18px; }
+  .cat-tile .name { flex: 1; min-width: 0; font-size: 14px; line-height: 19px; font-weight: 600; overflow-wrap: anywhere; }
+  .cat-tile .count { font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  /* 정리 전 탭의 숫자 배지 */
+  .tabbar button { position: relative; }
+  .badge { position: absolute; top: 5px; left: calc(50% + 4px); min-width: 17px; height: 17px; padding: 0 5px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-size: 10px; line-height: 17px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+
+  /* 하단: 담기 입력 바 + 떠 있는 탭 바 */
+  .dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; flex-direction: column; gap: 10px;
+    padding: 28px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    pointer-events: none; isolation: isolate;
+  }
+  /* 하단도 위로 갈수록 옅어지는 블러 띠 위에 반투명 유리 입력 바·탭 바 */
+  .dock::before, .dock::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; pointer-events: none; }
+  .dock::before {
+    top: -12px;
+    background: linear-gradient(to top, var(--fade), transparent);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    -webkit-mask-image: linear-gradient(to top, #000 45%, transparent); mask-image: linear-gradient(to top, #000 45%, transparent);
+  }
+  .dock::after {
+    top: 40%;
+    -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+    -webkit-mask-image: linear-gradient(to top, #000 40%, transparent); mask-image: linear-gradient(to top, #000 40%, transparent);
+  }
+  .dock > * { pointer-events: auto; }
+  /* 블러를 못 그리는 브라우저: 뒤 내용이 비쳐서 글이 겹쳐 보이지 않게 바탕을 진하게 깐다 */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .mtop::before { background: linear-gradient(to bottom, var(--bg) 60%, transparent); }
+    .dock::before { background: linear-gradient(to top, var(--bg) 70%, transparent); }
+    .mtop .round, .capture, .tabbar { background: var(--bg); }
+  }
+  .capture { display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 6px 0 6px; border-radius: 90px; }
+  .capture input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 16px; outline: none; }
+  .capture .plus { flex: none; width: 40px; height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); display: grid; place-items: center; }
+  .capture .send { flex: none; width: 40px; height: 40px; border: 0; border-radius: 999px; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; }
+  /* 탭 바는 입력 바와 같은 폭·높이(52px)·유리 표현 */
+  .tabbar { display: flex; gap: 4px; height: 52px; padding: 4px; border-radius: 90px; }
+  .tabbar button { flex: 1; height: 44px; border: 0; border-radius: 90px; background: transparent; color: var(--muted); display: grid; place-items: center; }
+  .tabbar button.on { background: var(--glass-on); color: var(--text); }
+
+  /* 사이드/시트 공용 카테고리 목록 */
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .nav button {
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 10px; border: 0; border-radius: 12px;
+    background: none; text-align: left; font-size: 14px;
+  }
+  .nav button:hover { background: var(--soft); }
+  .nav button.on { background: var(--primary); color: var(--on-primary); font-weight: 700; }
+  .nav button.on .count { color: inherit; }
+  .nav .tile { width: 26px; height: 26px; border-radius: 8px; }
+  .nav .tile svg { width: 15px; height: 15px; }
+  .nav .name { flex: 1; }
+  .nav .count { font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .nav .section { margin-top: 12px; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+
+  /* 시트(상세·담기·카테고리): 폰은 아래에서 올라오고, 넓은 화면은 가운데 */
+  dialog.sheet {
+    margin: auto 0 0; width: 100%; max-width: 100%; max-height: 92vh; padding: 0; border: 0;
+    border-radius: 24px 24px 0 0; background: var(--bg); color: var(--text); overflow: auto;
+  }
+  dialog.sheet::backdrop { background: var(--scrim); }
+  .dlg { padding: 12px 20px calc(24px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 18px; }
+  .grab { align-self: center; width: 40px; height: 4px; border-radius: 999px; background: var(--line); }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sheet-head strong { font-size: 22px; letter-spacing: -0.02em; }
+  .crumb-row { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12px; color: var(--faint); }
+  .crumb-row .tile { width: 32px; height: 32px; border-radius: 10px; }
+  .crumb-row .tile svg { width: 18px; height: 18px; }
+  .crumb-row .cat-txt { color: var(--cfg); font-weight: 600; }
+  .dlg h2 { margin: 0; font-size: 30px; line-height: 36px; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .dlg .hook-lg { margin: 4px 0 0; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chip { height: 26px; padding: 0 10px; border-radius: 90px; background: var(--soft); color: var(--muted); font-size: 12px; line-height: 26px; }
+  .chips .saved { font-size: 12px; color: var(--faint); margin-left: 4px; }
+  .dlg .summary { margin: 0; font-size: 15px; line-height: 25px; }
+  .dlg h4 { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .points li { display: flex; gap: 10px; font-size: 14px; line-height: 22px; }
+  .points li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 8px; border-radius: 999px; background: var(--primary); }
+  .why { padding: 16px; border-radius: 16px; background: var(--soft); }
+  .why p { margin: 0; font-size: 14px; line-height: 22px; }
+  .info { display: flex; gap: 10px; padding: 16px; border-radius: 16px; box-shadow: inset 0 0 0 2px var(--line); font-size: 14px; line-height: 22px; color: var(--muted); }
+  .link { color: var(--text); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .actions .grow { flex: 1; }
+  .actions .q { flex: 1 1 100%; font-size: 14px; }
+  .actions .btn { height: 52px; font-size: 15px; }
+
+  .inbox-form { display: flex; flex-direction: column; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  .field label { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .field textarea, .field input {
+    width: 100%; padding: 14px 16px; border: 0; border-radius: 16px; background: var(--bg);
+    box-shadow: inset 0 0 0 2px var(--line); font-size: 16px; line-height: 22px; resize: vertical;
+  }
+  .field textarea:focus, .field input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--primary); }
+  .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+  .switch-row b { display: block; font-size: 14px; }
+  .switch-row small { font-size: 12px; color: var(--muted); }
+  .switch { flex: none; appearance: none; -webkit-appearance: none; margin: 0; width: 48px; height: 28px; border-radius: 999px; background: var(--line); position: relative; cursor: pointer; transition: background .15s; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 999px; background: #ffffff; transition: transform .15s; }
+  .switch:checked { background: var(--primary); }
+  .switch:checked::after { transform: translateX(20px); background: var(--on-primary); }
+  .inbox-msg { font-size: 13px; color: var(--muted); min-height: 1em; }
+
+  @media (min-width: 761px) {
+    .app { display: flex; gap: 32px; align-items: flex-start; max-width: 1280px; margin: 0 auto; padding: 32px max(40px, env(safe-area-inset-right, 0px)) 48px max(40px, env(safe-area-inset-left, 0px)); }
+    .side { display: flex; flex-direction: column; gap: 24px; flex: none; width: 240px; position: sticky; top: 32px; max-height: calc(100vh - 64px); overflow-y: auto; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand .logo { width: 36px; height: 36px; border-radius: 12px; }
+    .brand .logo svg { width: 20px; height: 20px; }
+    .mtop, .chips-row, .dock { display: none; }
+    .main { flex: 1; padding: 0; }
+    .toolbar { display: flex; margin-top: 0; }
+    .search { height: 48px; padding: 0 18px; }
+    .add-btn { display: inline-flex; height: 48px; padding: 0 22px; font-size: 15px; }
+    .add-btn[hidden] { display: none; }
+    .meta-line { display: block; }
+    .tags { flex-wrap: wrap; gap: 8px; overflow: visible; margin: 12px 0 8px; padding: 0; }
+    .tag { height: 32px; font-size: 13px; }
+    .pending { margin-top: 0; }
+    .group-label { font-size: 14px; color: var(--muted); margin: 26px 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .grid .note {
+      grid-template-columns: 48px minmax(0, 1fr); grid-template-areas: "tile time" "body body";
+      row-gap: 14px; margin: 0; padding: 18px; border-radius: 24px; background: var(--card); transition: transform .15s;
+    }
+    .grid .note:hover { transform: translateY(-2px); }
+    .grid .note .tile { width: 48px; height: 48px; border-radius: 14px; }
+    .grid .note .tile svg { width: 24px; height: 24px; }
+    .grid .note-name { font-size: 18px; line-height: 24px; }
+    .grid .note-hook { font-size: 14px; line-height: 20px; }
+    .grid .note-meta { margin-top: 10px; }
+    .grid .note-time { justify-self: end; font-size: 12px; }
+    .home { gap: 28px; padding-top: 4px; }
+    .brief { padding: 28px 32px; gap: 16px; }
+    .brief-head { font-size: 30px; line-height: 38px; max-width: 30em; }
+    .brief-body { max-width: 46em; }
+    .themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
+    .home-cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+    .home .group-label { font-size: 16px; color: var(--text); }
+    dialog.sheet { margin: auto; width: min(640px, calc(100vw - 32px)); border-radius: 24px; max-height: 88vh; }
+    .grab { display: none; }
+    .dlg { padding: 24px 28px 28px; }
+  }
+</style>
+<div class="app" id="app">
+  <aside class="side">
+    <div class="brand"><span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V168H76.69L96,187.32A15.89,15.89,0,0,0,107.31,192h41.38A15.86,15.86,0,0,0,160,187.31L179.31,168H208v40Z"/></svg></span>코난 노트</div>
+    <nav class="nav" id="navSide" aria-label="카테고리"></nav>
+  </aside>
+  <header class="mtop">
+    <button class="round" id="menuBtn" type="button" aria-label="카테고리 메뉴">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>
+    </button>
+    <span class="logo" role="img" aria-label="코난 노트"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V168H76.69L96,187.32A15.89,15.89,0,0,0,107.31,192h41.38A15.86,15.86,0,0,0,160,187.31L179.31,168H208v40Z"/></svg></span>
+    <button class="round" id="searchBtn" type="button" aria-label="검색 열기">
+      <svg class="ic-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-3.8-3.8"/></svg>
+      <svg class="ic-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+  <main class="main">
+    <div class="toolbar">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="제목, 요약, 태그로 검색" aria-label="노트 검색" autocomplete="off">
+      </label>
+      <button class="btn add-btn" id="addBtn" type="button" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>담기
+      </button>
+    </div>
+    <section class="home" id="home" hidden aria-label="홈"></section>
+    <div class="chips-row" id="chips" role="toolbar" aria-label="카테고리"></div>
+    <div class="notice" id="notice" hidden></div>
+    <section class="pending" id="pending" hidden aria-label="정리 전">
+      <div class="pending-head"><strong id="pendTitle"></strong><button class="btn sm" id="bulkBtn" type="button" hidden>전부 정리 요청</button></div>
+      <p class="pending-hint" id="bulkText"></p>
+      <div id="pendList"></div>
+    </section>
+    <div class="tags" id="tags"></div>
+    <div class="meta-line" id="metaLine"></div>
+    <div id="list"></div>
+  </main>
+</div>
+<div class="dock" id="dock">
+  <form class="capture" id="quickForm" hidden>
+    <button class="plus" id="capMore" type="button" aria-label="메모와 함께 담기">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <input id="quickText" type="text" placeholder="링크나 메모 담기" aria-label="링크나 메모 담기" autocomplete="off" enterkeyhint="send">
+    <button class="send" type="submit" aria-label="담기">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    </button>
+  </form>
+  <nav class="tabbar" id="tabbar" aria-label="하단 메뉴">
+    <button type="button" data-tab="home" aria-label="홈"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></svg></button>
+    <button type="button" data-tab="notes" aria-label="전체 노트"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V168H76.69L96,187.32A15.89,15.89,0,0,0,107.31,192h41.38A15.86,15.86,0,0,0,160,187.31L179.31,168H208v40Z"/></svg></button>
+    <button type="button" data-tab="cats" aria-label="카테고리">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+    </button>
+    <button type="button" data-tab="pending" aria-label="정리 전">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M6 5h12l2 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z"/></svg>
+      <span class="badge" id="pendBadge" aria-hidden="true"></span>
+    </button>
+  </nav>
+</div>
+<dialog id="dlg" class="sheet"><div class="dlg" id="dlgBody"></div></dialog>
+<dialog id="catDlg" class="sheet">
+  <div class="dlg">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head"><strong>카테고리</strong><button class="round" type="button" data-close aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <nav class="nav" id="navSheet" aria-label="카테고리"></nav>
+  </div>
+</dialog>
+<dialog id="inboxDlg" class="sheet">
+  <form class="dlg inbox-form" id="inboxForm">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head"><strong>담아 두기</strong><button class="round" type="button" data-close aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="pending-hint">링크나 글을 붙여 넣으면 바로 "정리 전" 항목이 됩니다.</p>
+    <div class="field"><label for="inText">링크 또는 내용</label><textarea id="inText" rows="4" placeholder="https://… 또는 기억해 둘 글" required></textarea></div>
+    <div class="field"><label for="inNote">왜 좋은지 (선택)</label><input id="inNote" type="text" placeholder="한 줄 메모" autocomplete="off"></div>
+    <label class="switch-row" for="inSort"><span><b>바로 정리 요청</b><small>다음 "정리해"에 함께 정리됩니다</small></span><input class="switch" id="inSort" type="checkbox"></label>
+    <span class="inbox-msg" id="inMsg"></span>
+    <button class="btn lg" id="inBtn" type="submit">담기</button>
+  </form>
+</dialog>
+
+<script>
+// ===== 노트 데이터 시작 (Claude가 여기에 항목을 추가합니다) =====
+// 항목 스키마는 CLAUDE.md 참고. 배열 맨 앞이 최신 항목입니다.
+window.NOTES = [
+  {
+    id: "cloudflare-cf-cli",
+    title: "Cloudflare CLI · 에이전트가 API 전부 조작",
+    url: "https://developers.cloudflare.com/cf/",
+    type: "도구",
+    category: "개발",
+    subcategory: "배포",
+    tags: ["Claude Code", "Codex"],
+    summary: "Cloudflare의 공개 API 전체와 Workers 프로젝트를 명령어 하나(cf)로 다루는 CLI입니다. 코딩 에이전트가 할 일을 말로 검색해 필요한 명령을 찾아 쓰게 설계됐습니다.",
+    points: [
+      "명령이 2,900개가 넘고, 대부분 Cloudflare API 스키마에서 자동으로 만들어집니다. 결과는 주로 JSON으로 나옵니다",
+      "cf cli search에 할 일을 말로 적으면 맞는 명령을 찾아 줘서, 에이전트가 cf를 미리 몰라도 씁니다",
+      "DNS·존·저장소·보안 설정 관리부터 cf init·dev·build·deploy로 Workers 개발·배포까지 한 도구로 합니다. 설정은 타입이 있는 cloudflare.config.ts입니다",
+      "기존 Wrangler 프로젝트는 그대로 두고 리소스 명령만 쓸 수 있고, cf migrate로 옮길 수도 있습니다",
+      "2026년 9월 28일 베타로 나왔고, 지금 문서 기준으로 1.0 출시 후보(RC) 단계입니다. npm install --global cf로 설치합니다"
+    ],
+    why: "Cloudflare Pages·Workers 배포를 Claude Code에게 통째로 맡길 수 있습니다. 담아 둔 스레드는 안전장치까지 정리했다고 하는데, 이어지는 글은 로그인해야 보여서 공식 문서로 확인했습니다.",
+    addedAt: "2026-11-19 12:55"
+  },
+  {
+    id: "unity-cli",
+    title: "Unity CLI · 에이전트가 Unity 에디터 조작",
+    url: "https://github.com/Unity-Technologies/skills",
+    type: "도구",
+    category: "AI 도구",
+    subcategory: "3D",
+    tags: ["스킬", "플러그인", "Claude Code"],
+    summary: "Unity CLI 1.0이 베타를 벗어나, Claude Code와 Codex가 실행 중인 Unity 에디터를 직접 조작하고 결과를 확인할 수 있게 됐다는 스레드입니다. Unity 공식 에이전트 스킬도 함께 나와 있습니다.",
+    points: [
+      "코드 작성뿐 아니라 레벨 구성, 컴파일과 플레이 테스트, 게임 화면 캡처까지 에이전트가 합니다",
+      "에디터의 대화상자를 감지해 응답하고, 에디터가 바쁜 상태를 종료 코드로 알려 주고, 명령을 받을 준비가 될 때까지 기다리는 등 자동화가 막히는 상황도 다룹니다",
+      "시작: 최신 Unity Hub에서 CLI 설치 → unity auth login → 프로젝트 루트에서 unity pipeline install → unity setup으로 플러그인 설치",
+      "Claude Code·Codex는 공식 Unity 플러그인(unity-agent-plugin)을 권장하고, 다른 에이전트는 npx skills add Unity-Technologies/skills로 같은 스킬을 씁니다",
+      "스킬 예: 인앱 결제 추가, 픽셀 아트 흐림·떨림 고치기, 육각 타일 팔레트 만들기, 특정 Unity 버전과 모듈 설치"
+    ],
+    why: "혼자 게임을 만들 때 코드 작성뿐 아니라 테스트 자동화까지 에이전트에게 맡길 수 있습니다. 관련 스레드에는 rea-video로 빌드를 역분석해 Unity 프로젝트로 다시 조립시킨 사례도 있었습니다.",
+    addedAt: "2026-11-19 10:10"
+  },
+  {
+    id: "designed-to-scale",
+    title: "Designed to Scale · 움직이는 시스템 설계 강의",
+    url: "https://designed-to-scale.vercel.app/",
+    type: "웹사이트",
+    category: "개발",
+    subcategory: "학습",
+    tags: ["웹 서비스"],
+    summary: "개발자 딜룸 산자야(Dilum Sanjaya)가 공개한 무료 시스템 설계 강의로, 개념마다 직접 단계를 넘기며 보는 움직이는 다이어그램으로 배웁니다.",
+    points: [
+      "로드 밸런싱, 캐싱, 샤딩, 합의, 큐, 그리고 서버 한 대에서 사용자 수백만 명까지 커지는 전체 시스템 설계를 다룹니다",
+      "책이나 강의 설명 대신 그림을 직접 조작하며 결과를 확인하는 방식입니다",
+      "담아 둔 글에 따르면 학습 과정은 모두 40개입니다"
+    ],
+    why: "서버에 사람이 몰릴 때 무슨 일이 생기는지 감으로 익히기 좋고, 배우는 방식 자체가 '직접 움직여 보는' 쪽으로 바뀌고 있다는 예시로도 참고할 만합니다.",
+    addedAt: "2026-11-18 16:35"
+  },
+  {
+    id: "ai-web-build-references",
+    title: "AI 웹 제작 레퍼런스 5곳 · 프롬프트 전에 열어 둘 사이트",
+    url: "http://promptedsite.com",
+    type: "글",
+    category: "디자인 레퍼런스",
+    subcategory: "레퍼런스 사이트",
+    tags: ["웹 서비스"],
+    summary: "AI로 웹사이트를 만들기 전에 프롬프트보다 먼저 열어 두라는 레퍼런스 5곳을 모은 글입니다. 도구마다 한 가지 역할만 맡기라고 합니다.",
+    points: [
+      "PromptedSite: 애니메이션이 화려한 웹사이트를 만드는 디자인 프롬프트 300개 이상을 소스 코드와 함께 파는 마켓입니다",
+      "Motion(motion.dev, 옛 Framer Motion): React·JavaScript·Vue용 웹 애니메이션 라이브러리입니다",
+      "React Bits(reactbits.dev): 움직이는 텍스트·배경·카드 같은 무료 오픈소스 React 컴포넌트 모음입니다",
+      "Fontshare(fontshare.com): 요즘 인터페이스에 어울리는 서체를 받을 수 있는 곳입니다",
+      "Awwwards(awwwards.com): 수준 높은 웹사이트 레퍼런스를 모아 둔 곳입니다"
+    ],
+    why: "AI에게 맡기기 전에 참고할 화면·움직임·서체를 먼저 정해 두면 결과물이 덜 뻔해집니다. 'Give every tool one clear job'이라는 원칙도 같이 기억할 만합니다.",
+    addedAt: "2026-11-18 09:41"
+  },
+  {
+    id: "design-asset-sites-4",
+    title: "디자인 소스 사이트 4곳 · 템플릿·폰트·아이콘·목업",
+    url: "",
+    type: "글",
+    category: "디자인 레퍼런스",
+    subcategory: "레퍼런스 사이트",
+    tags: ["웹 서비스"],
+    summary: "디자인 작업 시간을 줄여 준다는 소스 사이트 4곳을 모은 글입니다.",
+    points: [
+      "Envato Elements: 템플릿·사진·폰트를 구독으로 무제한 받습니다",
+      "Font Squirrel: 무료 폰트 모음입니다",
+      "The Noun Project: 아이콘·심볼 라이브러리입니다",
+      "Mockup World: 아이폰·맥북·패키지·포스터 등 무료 PSD 목업 모음입니다"
+    ],
+    why: "AI 결과물에 넣을 실제 에셋이 필요할 때 바로 찾아 쓸 수 있는 목록입니다.",
+    addedAt: "2026-11-18 08:17"
+  },
+  {
+    id: "designbookmark-motion",
+    title: "DesignBookmark · 프롬프트 붙은 UI 모션 모음",
+    url: "https://designbookmark.com/motion",
+    type: "웹사이트",
+    category: "디자인 레퍼런스",
+    subcategory: "레퍼런스 사이트",
+    tags: ["웹 서비스", "Claude Code", "Codex"],
+    summary: "버튼·입력창·메뉴·카드 같은 UI 컴포넌트가 실제로 움직이는 모습을 모아 두고, 각각을 Claude나 Codex에 붙여 넣으면 내 프로젝트에 만들어 주는 프롬프트를 함께 주는 사이트입니다.",
+    points: [
+      "Motion 페이지는 버튼, 입력창, 내비게이션, 카드, AI, 텍스트로 나뉘어 있고 예시로 멘션 선택기, 플랜 전환, 당기는 줄, 모핑 툴팁, 스프링 드롭다운, 파일 드롭 등이 있습니다",
+      "항목마다 'Copy for Claude', 'Copy for Codex', 'Copy code' 버튼이 있어 프롬프트나 코드를 바로 복사합니다",
+      "디자인을 미리 보고, 프롬프트를 고쳐 원하는 스타일로 바꿀 수 있습니다",
+      "Motion 외에도 AI 스킬, 개발, 노코드 등 도구 북마크 카테고리가 있습니다"
+    ],
+    why: "AI로 만든 화면이 밋밋할 때, 이름을 몰랐던 인터랙션을 눈으로 고르고 프롬프트째 가져올 수 있습니다. UI 메뉴판과 함께 쓰기 좋습니다.",
+    addedAt: "2026-11-16 12:14"
+  },
+  {
+    id: "iron-laws",
+    title: "Iron Laws · AI 코드 보안·구조 점검",
+    url: "https://github.com/JinHo-von-Choi/iron-laws",
+    type: "레포",
+    category: "개발",
+    subcategory: "Claude Code",
+    tags: ["플러그인", "MCP", "오픈소스"],
+    summary: "AI가 만든 코드의 보안 결함과 구조 문제를 찾아 쉬운 말로 설명하고, AI에게 붙여 넣을 수정 지시문까지 만들어 주는 점검 CLI(오철칙)입니다. 공공기관 SI 감리에서 자주 지적되는 항목을 기준으로 합니다.",
+    points: [
+      "노출된 API 키, 커밋된 .env, 로그인 없는 관리 API, 삼킨 예외, 중복 함수, 순환 참조, Supabase·Firebase 접근 규칙 등을 찾습니다",
+      "\"SQL Injection(CWE-89)\" 대신 왜 위험한지와 고치는 방법을 쉬운 말로 붙여 줍니다",
+      "iron-laws check로 점검하고, iron-laws fix-prompt로 심각도 순 수정 지시문을 만들어 AI에게 고치게 하는 루프를 돕니다",
+      "Claude Code 플러그인으로 깔면 파일을 고칠 때마다·작업을 끝내기 전에 자동 점검하고, 지적이 남아 있으면 에이전트가 끝내지 못합니다. MCP 서버로도 씁니다",
+      "결과를 행정안전부 소프트웨어 개발보안 가이드 49개 항목으로 정리할 수 있지만 공식 인증 도구는 아닙니다. Python 3.12 이상, AGPL-3.0 라이선스입니다"
+    ],
+    why: "바이브 코딩으로 만든 사이트를 배포하기 전에 키 노출이나 인증 빠짐 같은 사고를 막는 안전장치로 쓸 수 있습니다. 한국 감리 기준에 맞춰져 있고 설명도 한국어라 바로 읽힙니다.",
+    addedAt: "2026-11-14 19:18"
+  },
+  {
+    id: "james-camarota-live-activity-widgets",
+    title: "Live Activity widgets · 무료 위젯 영상 템플릿",
+    url: "https://www.jamescamarota.com/skills/live-activity-widgets/",
+    type: "웹사이트",
+    category: "AI 도구",
+    subcategory: "디자인",
+    tags: ["스킬"],
+    summary: "웹 디자이너 James Camarota가 'Free skill'로 공개한 iOS Live Activity 위젯 영상(16.5초)의 템플릿 다운로드 페이지입니다.",
+    points: [
+      "페이지에서 영상을 보고 템플릿을 무료로 내려받아 내 것으로 바꿔 쓰게 되어 있습니다",
+      "페이지에는 템플릿이 무엇으로 만들어졌는지나 사용법이 자세히 나와 있지 않습니다",
+      "담아 둔 글은 이 결과물을 예로 들며 Fable 5.2가 지금까지 나온 UI 디자인 모델 중 최고라고 말합니다"
+    ],
+    why: "최신 모델로 만든 UI 모션이 어느 정도 수준인지 보는 레퍼런스입니다. 템플릿을 받아 보면 어떤 구조로 만들었는지 확인할 수 있습니다.",
+    addedAt: "2026-11-14 00:17"
+  },
+  {
+    id: "design-skills-top5",
+    title: "디자인 스킬 5종 · 클로드 화면 다듬는 무료 스킬",
+    url: "https://github.com/nutlope/hallmark",
+    type: "글",
+    category: "AI 도구",
+    subcategory: "디자인",
+    tags: ["스킬", "플러그인", "Claude Code"],
+    summary: "Claude가 만든 화면이 투박할 때 깔면 좋다는 무료 디자인 스킬 5개를 설치 명령과 함께 모은 글입니다.",
+    points: [
+      "프론트엔드 디자인(anthropics/skills): /plugin marketplace add anthropics/skills 후 example-skills@anthropic-agent-skills 설치. 지금 Claude Code에 frontend-design으로 이미 깔려 있습니다",
+      "UI UX Pro Max(nextlevelbuilder/ui-ux-pro-max-skill): 여러 플랫폼의 UI/UX 디자인 판단을 담은 스킬입니다. 스타 약 15만, MIT",
+      "Hallmark(nutlope/hallmark): AI티 나는 디자인(AI slop)을 막는 스킬입니다. npx skills add nutlope/hallmark -g, 스타 약 5.5만, MIT",
+      "Emil Kowalski 스킬(emilkowalski/skills): 디자이너·엔지니어용 스킬 모음입니다. npx skills@latest add emilkowalski/skills, MIT",
+      "웹 디자인 가이드라인(vercel-labs/agent-skills): Vercel 공식 에이전트 스킬 모음입니다. npx skills add vercel-labs/agent-skills"
+    ],
+    why: "화면을 다듬는 스킬 후보를 한 번에 비교해 볼 수 있습니다. 다만 앞서 담은 메모처럼 AI slop 제거 스킬도 그대로 씌우면 더 AI 같아질 수 있으니, 결과물의 맥락을 같이 알려 주고 써야 합니다.",
+    addedAt: "2026-11-10 02:37"
+  },
+  {
+    id: "elephant-goldfish-model",
+    title: "Elephant-Goldfish Model · 설계서를 새 눈으로 검토",
+    url: "https://github.com/google/elephant-goldfish-model",
+    type: "레포",
+    category: "개발",
+    subcategory: "AI 에이전트",
+    tags: ["플러그인", "오픈소스", "Claude Code"],
+    summary: "구글이 공개한 오픈소스 플러그인으로, 맥락을 다 아는 에이전트(Elephant)가 설계서를 쓰고, 이전 대화를 모르는 리뷰어(Goldfish)가 숨은 가정과 빈틈을 검토합니다. 사람은 설계를 승인한 뒤 구현을 시킵니다.",
+    points: [
+      "흐름: /egm-brainstorm으로 요구 사항을 논의 → /egm-draft로 설계 초안 작성 → /egm-review로 새 리뷰어들이 설계·명확성·코드 적합성·구현 계획을 검토합니다",
+      "기존 설계 문서나 PR 계획만 넣어 60초 검토를 해 볼 수 있고, /egm-drift-report는 문서와 실제 코드가 어긋난 곳을 찾아 줍니다",
+      "Claude Code(claude plugin marketplace add google/elephant-goldfish-model), Codex, Antigravity, ChatGPT·Codex 데스크톱에서 씁니다",
+      "리뷰에는 새 서브에이전트를 띄울 수 있는 세션이 필요합니다. 스타 약 1.9만, Apache-2.0입니다"
+    ],
+    why: "같은 맥락에 빠진 AI가 자기 설계를 검토하면 빈틈을 못 보는 문제를, 맥락 없는 리뷰어로 푸는 구조입니다. 담아 둘 때 Ouroboros와 전체적인 맥락이 비슷하다고 느꼈습니다.",
+    addedAt: "2026-11-09 13:37"
+  },
+  {
+    id: "gpt-image-prompting-guide",
+    title: "GPT-Image-2.6 프롬프트 가이드 · 이미지 생성·수정 작성법",
+    url: "https://developers.openai.com/api/docs/guides/image-prompting",
+    type: "글",
+    category: "AI 도구",
+    subcategory: "이미지 편집",
+    tags: ["모델"],
+    summary: "OpenAI가 GPT-Image-2.6으로 이미지를 만들고 고칠 때 프롬프트를 어떻게 쓰는지 예시와 함께 정리한 공식 가이드입니다.",
+    points: [
+      "모델 선택: 속도가 중요하면 Flare, 디테일·레이아웃·정밀 수정이 중요하면 Sunburst로 시작합니다",
+      "수정할 때는 \"X만 바꿔\"라고 하고 얼굴·형태·배치·조명처럼 지킬 것을 따로 적습니다. 바꿀 것과 지킬 것을 나누는 게 핵심입니다",
+      "글자는 따옴표로 정확히 적고 위치와 서체를 설명합니다. 참고 이미지는 번호를 붙여 주인공·스타일·옷·배경 같은 역할을 정해 줍니다",
+      "complexity(얼마나 계획하고 그릴지)와 quality(디테일)를 한 번에 하나씩 바꿔 가며 비교합니다. SVG·GIF 출력과 투명 배경도 됩니다",
+      "예: 사진 속 옷만 바꾸고 얼굴은 유지하기, 이미지 속 글자만 번역하고 배치는 그대로 두기"
+    ],
+    why: "이미지 수정을 시킬 때 원하는 부분만 바뀌게 하는 요령이 정리되어 있습니다. 다른 이미지 모델에 프롬프트를 쓸 때도 그대로 통하는 원칙입니다.",
+    addedAt: "2026-11-07 19:38"
+  },
+  {
+    id: "livliv-player",
+    title: "LivLiv Player · 말하고 움직이는 2.5D 캐릭터",
+    url: "https://github.com/livliv-dev/player",
+    type: "레포",
+    category: "AI 도구",
+    subcategory: "캐릭터",
+    tags: ["오픈소스"],
+    summary: "웹 페이지나 앱에 2.5D 캐릭터를 띄워 음성에 맞춰 입을 움직이고, 웹캠으로 표정과 고개 움직임을 따라 하게 하는 가벼운 플레이어입니다. 캐릭터는 사진을 LivLiv.ai에 올려 만듭니다.",
+    points: [
+      "WebGL2 기반에 의존성이 없고 핵심 코드는 gzip 기준 약 30KB입니다",
+      "마이크·오디오·영상에 맞춘 립싱크와 MediaPipe 웹캠 얼굴 추적이 브라우저 안에서 돌아갑니다",
+      "LivLiv, VRM, PNGTuber 캐릭터를 같은 API로 재생하고, 스타일이 다른 캐릭터 25종이 들어 있습니다",
+      "npm install @livliv-dev/player 후 몇 줄로 표정(setExpression)·동작(act)을 바꿉니다",
+      "오픈소스는 재생 프로그램이고, 캐릭터 제작은 LivLiv.ai에서 합니다. 무료 플랜은 로고가 붙고, 함께 든 캐릭터는 별도 이용 조건이 있습니다. Apache-2.0"
+    ],
+    why: "사진 한 장으로 만든 캐릭터를 내 웹 서비스나 방송 화면에 말하는 마스코트로 붙일 수 있습니다. 세상은 씹덕이 바꾼다.",
+    addedAt: "2026-11-07 19:17"
+  },
+  {
+    id: "open-bot-avatar",
+    title: "Open Bot Avatar · 에이전트용 아바타 도구",
+    url: "https://github.com/DominikScholz/open-bot-avatar",
+    type: "레포",
+    category: "AI 도구",
+    subcategory: "캐릭터",
+    tags: ["오픈소스", "스킬"],
+    summary: "AI 에이전트용 아바타를 SVG 경로 하나와 눈 위치만으로 정의하고, 표정·시선이 살아 있는 캐릭터로 그려 주는 JSON 규격과 렌더러입니다.",
+    points: [
+      "0 0 100 100 상자 안의 SVG 경로 하나와 눈의 위치·간격·크기만 적으면 아바타가 됩니다. 외곽선에서 입체감을 추정해 그립니다",
+      "update 한 줄로 표정을 바꾸고, 마우스 포인터를 따라 쳐다보게 할 수 있습니다",
+      "웹 에디터에서 고르고 색을 바꾸거나, 프롬프트로 채팅 모델에 JSON을 만들게 해서 가져올 수 있습니다. generate-avatar 스킬도 있습니다",
+      "의존성 없는 open-bot-avatar 패키지이고 MIT 라이선스입니다"
+    ],
+    why: "혼자 만드는 AI 앱에 귀여운 캐릭터를 가볍게 붙일 수 있습니다. 정의가 JSON 몇 줄이라 에이전트에게 만들게 하기도 쉽습니다.",
+    addedAt: "2026-11-07 13:38"
+  },
+  {
+    id: "rea-video",
+    title: "rea-video · 영상 역분석과 재현 방법 정리",
+    url: "https://github.com/JuneYaooo/rea-video",
+    type: "레포",
+    category: "AI 도구",
+    subcategory: "영상",
+    tags: ["오픈소스", "Claude Code", "Codex"],
+    summary: "완성된 영상을 넣으면 AI 에이전트가 장면별로 쪼개서 실사 촬영인지, AI 생성인지, 코드로 만든 건지 판별하고 다시 만드는 방법까지 보고서로 정리해 주는 오픈소스입니다.",
+    points: [
+      "Claude Code나 Codex에 \"이 레포 설치하고 이 영상 분석해 줘\"라고 하면 에이전트가 설치부터 분석까지 진행합니다. ffmpeg와 Python 3.10 이상이 필요합니다",
+      "실사는 카메라 위치·조명·색보정, AI 영상은 장면별 추정 프롬프트와 쓸 모델, 3D·애니메이션은 생성할지 렌더링할지, UI 데모는 Remotion으로 다시 만들 수 있게 정리합니다",
+      "자막 타이밍(SRT/ASS), 컷 속도, 비트에 맞췄는지, AI 음성·음악 여부와 BPM, 효과음 위치까지 봅니다",
+      "사람이 읽는 보고서(HTML/PDF)와 AI가 단계별로 읽는 VIDEO.md를 함께 만듭니다. Gemini 같은 영상 모델을 붙이면 판별이 더 정확해집니다",
+      "스타 약 8,900개, Apache-2.0입니다"
+    ],
+    why: "마음에 드는 영상이 어떻게 만들어졌는지 장면 단위로 뜯어보고 따라 만들 수 있습니다. Hypit이 쇼츠 구조를 복제한다면, 이건 촬영·생성 방식까지 역으로 풀어 줍니다.",
+    addedAt: "2026-11-07 09:33"
+  },
+  {
+    id: "claude-work-skills-top5",
+    title: "Claude 업무 스킬 TOP 5 · 직무별 필수 플러그인",
+    url: "",
+    type: "글",
+    category: "AI 도구",
+    subcategory: "업무 자동화",
+    tags: ["플러그인", "스킬"],
+    summary: "Claude에 직무별 스킬·플러그인을 붙여 업무 속도를 올리자는 글로, 많이 설치된 5가지(Productivity, Marketing, Finance, Design, Data)를 소개합니다.",
+    points: [
+      "Productivity: 할 일과 하루 계획을 정리하고 업무 맥락을 기억합니다. 예: \"오늘 우선순위 3개와 관련 메일 초안 뽑아줘\"",
+      "Marketing: 콘텐츠·캠페인을 기획하고 채널별 성과를 분석합니다. 브랜드 말투 유지, 경쟁사 분석, 후킹 카피도 만듭니다",
+      "Finance: 장부·정산·월말 마감과 비용 계산, 세금 계산서 대조를 자동화합니다",
+      "Design: UI 문구 검토, 디자인 시스템 가이드, 접근성 점검을 합니다",
+      "Data: 엑셀·CSV를 넣으면 차트와 핵심 인사이트를 뽑아 줍니다",
+      "설치 수(Productivity 340만, Design 350만 등)는 글에 적힌 숫자이고 따로 확인하지 않았습니다"
+    ],
+    why: "직무별로 어떤 플러그인을 먼저 붙이면 좋을지 감을 잡기 좋습니다. Design 플러그인은 지금 Claude Code에도 깔려 있어서 바로 써 볼 수 있습니다.",
+    addedAt: "2026-11-07 00:00"
+  },
+  {
+    id: "memo-design-skill-not-ai-ish",
+    title: "디자인 스킬은 좋은 점만 살려 내 결과물에 맞추기",
+    url: "",
+    type: "메모",
+    category: "AI 도구",
+    subcategory: "디자인",
+    tags: ["스킬", "아이디어"],
+    summary: "AI티를 없애 준다는 디자인 스킬(Impeccable, Taste)을 그대로 적용했더니 오히려 더 AI스러워졌다는 피드백을 받고, 스킬의 장점은 살리면서 결과물(게임)에 어울리게 고쳐 달라고 다시 요청했다는 경험담입니다.",
+    points: [
+      "AI slop을 없애 준다는 스킬도 웹 UI 기준이라, 다른 장르에 그대로 씌우면 또 다른 'AI 같은 화면'이 됩니다",
+      "요청 방식: 스킬에서 좋은 점은 유지하고, 웹 UI보다 이 결과물(게임)에 어울리게, AI틱하지 않게 개선해 달라고 합니다"
+    ],
+    why: "디자인 스킬을 깔기만 하면 끝나는 게 아니라, 결과물의 장르와 맥락을 같이 알려 줘야 한다는 교훈입니다. 코난 노트 화면을 다듬을 때도 그대로 적용할 수 있습니다.",
+    addedAt: "2026-11-06 16:06"
+  },
+  {
+    id: "memo-coast-a-content-hook",
+    title: "COAST+A로 멈춰 보게 만드는 콘텐츠 기획하기",
+    url: "",
+    type: "메모",
+    category: "비즈니스",
+    subcategory: "콘텐츠 기획",
+    tags: ["아이디어"],
+    summary: "사람들이 스크롤을 멈추고 보게 만드는 콘텐츠 요소 6가지를 COAST+A로 정리한 메모입니다. 전부 넣지 않고 콘텐츠에 맞게 2~3개만 엮어도 효과가 있다고 합니다.",
+    points: [
+      "C · Contrast: 예상 밖의 조합 → \"엥? 이게 이렇게 된다고?\"",
+      "O · Open Loop: 결과가 궁금한 상황 → \"그래서 어떻게 됐는데?\"",
+      "A · Access: 평소 보기 힘든 삶·관계·공간·과정 → \"남들은 어떻게 살지?\" (예: 나 혼자 산다)",
+      "S · Stakes: 실패·돈·선택처럼 결과가 걸린 상황 → \"과연 잘될까?\"",
+      "T · Transformation: 눈에 보이는 변화 → \"어떻게 저렇게 됐지?\"",
+      "+A · Aspiration: 갖고 싶거나 경험하고 싶은 삶 → \"나도 저렇게 살고 싶다\""
+    ],
+    why: "글쓴이가 잘됐던 자기 콘텐츠를 다시 뜯어보니 대부분 이 중 몇 개가 겹쳤다고 합니다. 쇼츠나 홍보 글을 기획할 때 체크리스트로 쓰기 좋습니다.",
+    addedAt: "2026-11-06 11:25"
+  },
+  {
+    id: "cursor-live-apps",
+    title: "Cursor Live Apps · 앱 제작부터 배포까지",
+    url: "https://cursor.com/changelog",
+    type: "도구",
+    category: "개발",
+    subcategory: "AI 에이전트",
+    tags: ["앱"],
+    summary: "Cursor에서 만들고 싶은 앱을 설명하면 클라우드 에이전트가 앱 제작, 데이터베이스, 로그인, 배포까지 처리하고 링크 하나로 공유하게 해 주는 기능입니다(2026년 11월 5일 공개).",
+    points: [
+      "클라우드 에이전트에게 앱을 만들겠다고 말하면 웹 앱 뼈대, 필요하면 Postgres DB, Cursor SSO 로그인, 호스팅까지 준비합니다",
+      "게시할 때 고유 도메인을 고르면 바로 접속할 수 있는 링크가 나옵니다",
+      "게시 전에 비밀 키 노출 같은 문제를 규칙 검사와 에이전트 검사로 잡고, 통과해야만 공개됩니다. 팀 관리자는 모든 앱과 비밀 값을 보고 게시를 막거나 내릴 수 있습니다",
+      "특정 사람·그룹·팀 전체에 Cursor 로그인 뒤로 공유하고, 개인 요금제는 공개 공유도 됩니다",
+      "클라우드 에이전트를 켠 모든 유료 요금제에서 쓸 수 있고, Cursor Origin·GitHub 저장소에서 배포합니다"
+    ],
+    why: "에이전트로 만든 도구가 내 컴퓨터(localhost)에만 머무는 문제를 풀어 줍니다. 사내 대시보드나 작은 웹 도구를 동료에게 바로 건네는 흐름이 코난 노트를 Artifact로 게시하는 방식과 비슷합니다.",
+    addedAt: "2026-11-06 09:58"
+  },
+  {
+    id: "gemini-computer-use",
+    title: "Gemini Computer Use · 화면 보고 조작하는 에이전트",
+    url: "https://aistudio.google.com/docs/computer-use",
+    type: "도구",
+    category: "AI 도구",
+    subcategory: "브라우저 에이전트",
+    tags: ["모델"],
+    summary: "Gemini API의 Computer Use 도구가 시험 운영을 마치고 정식 제공됩니다. 모델이 스크린샷으로 화면을 보고 클릭·입력 같은 동작을 만들어 브라우저·모바일·데스크톱을 조작합니다.",
+    points: [
+      "함수 호출처럼 모델은 동작만 정하고, 실제 클릭·입력을 실행하는 환경은 개발자가 클라이언트 쪽에 만듭니다",
+      "브라우저, 모바일, 데스크톱 환경을 모두 지원합니다",
+      "동작마다 intent 필드로 왜 그 단계를 하는지 설명이 붙습니다",
+      "안전 정책을 카테고리별로 조정할 수 있고, 스크린샷 속 숨은 지시(프롬프트 인젝션)를 잡는 검사를 선택해서 켤 수 있습니다",
+      "용도 예: 웹 폼 입력 자동화, 웹 앱 사용자 흐름 테스트, 여러 사이트를 돌며 가격·후기 조사. 시험 버전 코드를 고치지 않고 그대로 쓸 수 있다고 합니다"
+    ],
+    why: "구글도 컴퓨터를 직접 조작하는 에이전트를 정식 API로 내놓았습니다. Aside나 Playwright처럼 에이전트에게 화면을 보고 일하게 하는 흐름의 한 갈래로 비교해 볼 만합니다.",
+    addedAt: "2026-11-05 22:32"
+  },
+  {
+    id: "novlive",
+    title: "NovLIVE · 아이디어를 바로 서비스로",
+    url: "https://novlive.com/",
+    type: "웹사이트",
+    category: "비즈니스",
+    subcategory: "서비스 레퍼런스",
+    tags: ["웹 서비스", "앱"],
+    summary: "새로운 아이디어를 실제 서비스로 만든다는 1인 제작 브랜드로, 사주랭킹·타임슬립 집값·영끌 내집 같은 작은 데이터 서비스를 웹과 앱으로 내놓고 있습니다.",
+    points: [
+      "사주랭킹(novlive.com/sajurank): 사주·운세 서비스 109곳을 웹 방문수와 앱 MAU를 더한 월간 이용 규모로 순위를 매깁니다. 무료·990원·AI 사주·궁합·신년운세 같은 필터와 신규 서비스 표시가 있습니다",
+      "타임슬립 집값(novlive.com/timeslip): 같은 예산으로 10년 전과 지금 어디에 집을 살 수 있었는지 지도로 비교합니다",
+      "영끌 내집(novlive.com/youngggl): 자산·소득·대출 조건을 넣으면 영끌로 살 수 있는 최대 집값을 계산합니다. Android 앱도 있습니다",
+      "공개 데이터를 모아 순위·지도·계산기로 보여 주는, 한 화면짜리 서비스가 공통점입니다"
+    ],
+    why: "검색 수요가 큰 주제(사주, 집값)에 공개 데이터를 엮어 작은 서비스로 빠르게 내놓는 방식이 사이드 프로젝트 아이디어로 참고할 만합니다. 담아 둔 링크 4개를 노트 하나로 묶었습니다.",
+    addedAt: "2026-11-05 12:21"
+  },
+  {
+    id: "memo-inositol",
+    title: "이노시톨이 뭔지 알아보기",
+    url: "",
+    type: "메모",
+    category: "생활",
+    subcategory: "건강",
+    tags: [],
+    summary: "'이노시톨' 한 단어만 담아 둔 메모입니다. 이노시톨은 몸에서도 만들어지는 비타민 B군 비슷한 물질로, 주로 미오이노시톨 형태의 영양제로 팔립니다.",
+    points: [
+      "인슐린 작용, 다낭성 난소 증후군(PCOS), 수면·기분과 관련된 연구가 많이 알려져 있습니다",
+      "따로 확인한 링크나 맥락은 없습니다. 무엇 때문에 담아 뒀는지 생각나면 이 메모에 덧붙이면 됩니다",
+      "영양제로 먹을 생각이면 용량과 복용 여부는 의사·약사와 상의하는 것이 좋습니다"
+    ],
+    why: "따로 남긴 말이 없어서, 나중에 다시 찾아볼 단서로 남겨 둡니다.",
+    addedAt: "2026-11-04 20:24"
+  },
+  {
+    id: "giting-ui-menu",
+    title: "UI 메뉴판 · 말로 설명한 UI에 이름 붙이기",
+    url: "http://giting.kr/skills/ui-menu",
+    type: "도구",
+    category: "개발",
+    subcategory: "웹 프론트엔드",
+    tags: ["스킬", "플러그인", "Claude Code"],
+    summary: "\"접었다 폈다 되는 거\"를 아코디언이라 부르게 해 주는 UI 이름 사전 스킬입니다. 항목마다 실제로 동작하는 HTML 데모와 AI에게 그대로 붙여 넣는 요청 문장이 붙어 있습니다.",
+    points: [
+      "11개 코스, 130여 개 항목이 모두 그림이 아니라 동작하는 HTML이고, 사람들이 실제로 하는 말 60여 개를 정식 컴포넌트 이름과 짝지어 둡니다",
+      "탭과 네비게이션, 모달과 토스트처럼 헷갈리는 짝에는 구분 기준을 붙여 둡니다",
+      "요청 공식은 [어디에] [컴포넌트 이름] [개수] [세부 조건]입니다. 예: \"푸터 위 섹션에 아코디언 5개, 하나 열면 나머지 닫히게\"",
+      "설정 페이지처럼 흔한 화면 8가지를 컴포넌트 조합 레시피로 보여 줍니다",
+      "Claude Code에서 /plugin marketplace add hanmariyang/giting-skills 후 /plugin install ui-menu@giting으로 설치합니다. MIT 라이선스입니다"
+    ],
+    why: "AI가 만든 화면이 어색할 때 \"좀 더 다듬어줘\" 대신 고칠 부분의 이름을 짚어 한 줄씩 시킬 수 있습니다. 담아 둔 글은 여백·글자·색·배지·탭 바 등 21칸으로 정돈하고, 브랜드 8칸(어두운 무대, 강조색 하나, 핵심 숫자 하나만 크게 등)을 더해야 어디서 본 화면을 벗어난다고 말합니다.",
+    addedAt: "2026-11-04 09:57"
+  },
+  {
+    id: "design-harness-playbook",
+    title: "디자인 하네스 만들기 · 디자인 QA 자동화 실습",
+    url: "https://claude.ai/artifact/PsPPN28NfgHUseK4xPd4nK",
+    type: "글",
+    category: "개발",
+    subcategory: "Claude Code",
+    tags: ["스킬", "플러그인", "Claude Code"],
+    summary: "허들링 클럽이 만든 실습 가이드로, Figma 화면의 디자인 QA처럼 반복되는 업무를 Claude 스킬·하네스·예약 작업으로 자동화하는 과정을 단계별로 따라 하게 합니다.",
+    points: [
+      "0단계: Claude 데스크톱 앱, Figma 커넥터, 작업 폴더를 준비하고 자주 반복되며 입출력이 분명한 업무 하나를 고릅니다",
+      "1단계 스킬: 판정할 수 있는 점검 기준(Q1~Q10)과 P0~P2 심각도를 정해 SKILL.md로 만듭니다",
+      "2단계 하네스: 수집 → 점검 → 분류 → 리포트 4단계로 나누고, 단계마다 셀 수 있는 게이트와 검수 에이전트·자동 검사 훅을 둡니다",
+      "3단계 메인 루프: CLAUDE.md에 루프 규칙, progress.md에 실행 기록을 남기고 예약 작업으로 주기 실행합니다",
+      "4단계 도구화: 플러그인으로 묶어 동료와 나누거나 웹 서비스로 배포합니다. 용어집, 자주 하는 실수, FAQ 부록이 있습니다"
+    ],
+    why: "프롬프트를 매번 새로 쓰는 단계를 넘어, 스킬·게이트·훅·예약 작업을 엮어 업무 하나를 통째로 맡기는 구조를 실제 예시로 보여 줍니다. 코난 노트 정리 절차를 다듬을 때도 참고할 만합니다.",
+    addedAt: "2026-11-04 09:35"
+  },
+  {
+    id: "scenario-agent-skills",
+    title: "Scenario Skills · 에이전트로 3D·영상 제작",
+    url: "https://github.com/scenario-labs/skills",
+    type: "레포",
+    category: "AI 도구",
+    subcategory: "3D",
+    tags: ["스킬", "MCP", "오픈소스"],
+    summary: "Scenario가 공개한 에이전트 스킬 모음으로, Claude Code·Codex·Cursor 같은 코딩 에이전트가 이미지·영상·오디오·3D 에셋을 만들고 Blender·Maya·Unreal·Unity까지 다루게 해 줍니다.",
+    points: [
+      "Scenario MCP 서버를 통해 이미지, 영상, 오디오, 텍스처, 스카이박스, 3D 에셋, 커스텀 학습 모델을 만듭니다. 상황에 맞는 모델을 고르고, 쓰기 전에 비용을 먼저 계산합니다",
+      "스케치로 3D 모델 만들기, 캐릭터에 뼈대 넣어 움직이기, 게임 엔진용으로 내보내기까지 이어서 할 수 있습니다",
+      "'전문가 도구' 묶음은 내 컴퓨터의 ZBrush, Blender, Maya, Unreal, Unity, Godot, Roblox Studio를 직접 조작합니다. 이 묶음은 Scenario MCP 없이 해당 프로그램만 있으면 되고, Blender 스킬은 API 키 없이 로컬에서 돌아갑니다",
+      "npx skills add scenario-labs/skills로 설치하며 직무·목적별 설치 묶음도 있습니다. MIT 라이선스이고 스타는 약 2천 개입니다"
+    ],
+    why: "3D·게임 에셋 작업을 툴마다 손으로 하지 않고 에이전트에게 맡길 수 있습니다. Blender 쪽은 API 키 없이 바로 써 볼 수 있어서 Idol 같은 사진→3D 도구와 엮어 보기 좋습니다.",
+    addedAt: "2026-11-04 08:41"
+  },
+  {
+    id: "ai-website-cloner-template",
+    title: "AI Website Cloner · URL 하나로 사이트 통째 복제",
+    url: "https://github.com/JCodesMore/ai-website-cloner-template",
+    type: "레포",
+    category: "개발",
+    subcategory: "웹 프론트엔드",
+    tags: ["스킬", "오픈소스", "Claude Code"],
+    summary: "AI 코딩 에이전트에 URL을 주고 /clone-website 한 줄을 실행하면 그 사이트를 편집 가능한 Next.js 앱으로 다시 만들어 주는 템플릿입니다.",
+    points: [
+      "/clone-website 스킬이 매핑 → 관찰 → 구현 → 비교 4단계로 진행합니다",
+      "실제 폰트·이미지·SVG를 뽑아 편집 가능한 컴포넌트로 만들고, 데스크톱·모바일 화면을 원본과 비교해 차이를 스스로 고칩니다",
+      "Next.js 16, shadcn/ui, Tailwind CSS v4 기반이며 Claude Code(Opus 권장), Codex, Cursor, OpenCode를 지원합니다",
+      "용도는 내 사이트의 플랫폼 이전, 소스를 잃어버린 사이트 복구, 실제 사이트의 레이아웃·애니메이션 학습입니다",
+      "피싱·사칭이나 남의 디자인 도용에는 쓰지 말라고 명시합니다. MIT 라이선스이고 스타는 약 3.8만 개입니다"
+    ],
+    why: "참고하고 싶은 사이트의 구조와 인터랙션을 실제 코드로 뜯어볼 수 있고, Claude Code 스킬로 4단계 작업을 어떻게 짜는지도 참고할 만합니다. 굿리포 쇼츠로 알게 됐습니다.",
+    addedAt: "2026-11-04 01:56"
+  },
+  {
+    id: "anthropic-agents-masterclass-video",
+    title: "Claude Managed Agents 강의 · 에이전트 설계 95분",
+    url: "https://youtu.be/YL-vgQepS2I",
+    type: "영상",
+    category: "개발",
+    subcategory: "AI 에이전트",
+    tags: [],
+    summary: "Claude Managed Agents를 중심으로 안정적인 AI 에이전트 시스템을 설계·운영하는 방법을 다루는 약 95분짜리 기술 강의 영상입니다.",
+    points: [
+      "다루는 내용: Claude Managed Agents와 에이전트 하네스 구조, Opus 5.5 기반 에이전트 만들기, 스킬·실행 루프·메모리, 컨텍스트 초기화와 관리, 여러 에이전트 오케스트레이션, Agent Dreaming, Claude로 하는 리버스 엔지니어링.",
+      "타임스탬프: 00:00 Managed Agents 소개 · 07:45 Opus 5.5 구조 · 23:40 스킬·루프·메모리 · 54:00 Agent Dreaming·오케스트레이션 · 1:10:23 리버스 엔지니어링.",
+      "올린 곳은 Anthropic 공식 채널이 아니라 'Dev Docs Explained' 채널입니다. Anthropic 세션을 옮겨 온 것으로 보이니 원본 출처는 따로 확인이 필요합니다.",
+      "영상 설명과 타임스탬프만 보고 정리했고, 본편은 보지 않았습니다."
+    ],
+    why: "모델에 일을 맡기는 걸 넘어, 에이전트가 안정적으로 일하고 이전 경험을 활용하게 만드는 시스템 설계를 배울 수 있습니다.",
+    addedAt: "2026-11-03 15:18"
+  },
+  {
+    id: "skullet",
+    title: "Skullet · 로딩 스켈레톤 자동 생성",
+    url: "https://skullet.lochie.me/",
+    type: "도구",
+    category: "개발",
+    subcategory: "웹 프론트엔드",
+    tags: ["오픈소스"],
+    summary: "로딩 중에 보여 줄 회색 뼈대(스켈레톤) 화면을 실제 컴포넌트 모양대로 자동으로 만들어 주는 오픈소스 라이브러리입니다.",
+    points: [
+      "샘플 데이터로 컴포넌트를 보이지 않게 렌더링한 뒤 요소마다 크기를 재서, 그 모양 그대로 스켈레톤을 그립니다.",
+      "컴포넌트를 \u003cSkeleton>으로 감싸기만 하면 되고, 콘텐츠가 나타나는 애니메이션도 정할 수 있습니다.",
+      "로딩 화면에서 실제 화면으로 바뀔 때 레이아웃이 튀는 현상을 줄이고, 데이터가 빨리 오면 스켈레톤 없이 바로 보여 줍니다.",
+      "설치: npm i skullet. 아직 0.0.3 버전이라 초기 단계입니다. 만든 사람은 Lochie Axon입니다."
+    ],
+    why: "바이브 코딩한 결과물에 로딩 화면 같은 디테일을 넣으면 차별점이 됩니다.",
+    addedAt: "2026-11-03 08:46"
+  },
+  {
+    id: "chrome-devtools-mcp",
+    title: "chrome-devtools-mcp · 에이전트가 크롬 직접 디버깅",
+    url: "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    type: "레포",
+    category: "개발",
+    subcategory: "Claude Code",
+    tags: ["MCP", "오픈소스", "Claude Code"],
+    summary: "구글 크롬 팀이 만든 MCP 서버로, 코딩 에이전트가 실제 크롬을 열고 콘솔 오류·네트워크 요청·성능 기록을 직접 보면서 원인을 찾게 해 줍니다.",
+    points: [
+      "코드만 보던 에이전트가 화면을 직접 열어 스크린샷을 찍고, 소스맵이 적용된 콘솔 오류와 네트워크 요청을 확인할 수 있습니다.",
+      "성능 트레이스를 기록해서 개선할 점을 뽑아 줍니다. 자동화는 puppeteer 기반이라 동작 결과를 알아서 기다립니다.",
+      "Claude Code, Cursor, Copilot 등에서 쓸 수 있고, MCP 서버 말고 CLI로도 제공됩니다. 설정은 MCP 설정 파일에 npx 한 줄입니다.",
+      "브라우저 내용이 에이전트에 그대로 보이므로 개인 정보가 있는 탭에서는 조심해야 합니다.",
+      "성능 도구가 Google CrUX API로 URL을 보낼 수 있고, 구글이 사용 통계를 수집합니다. CrUX 전송은 --no-performance-crux로 끌 수 있습니다.",
+      "Apache-2.0, GitHub 스타 약 5.5만 개입니다. 공식 지원은 Chrome과 Chrome for Testing뿐입니다."
+    ],
+    why: "AI한테 웹사이트를 고치라고 하면 화면을 못 보고 코드만 보는데, 이걸 붙이면 실제 크롬을 열어 보고 고칩니다.",
+    addedAt: "2026-11-03 08:22"
+  },
+  {
+    id: "memo-pickle-muse-skill-tip",
+    title: "에이전트에게 스킬 배워 오게 하기",
+    url: "",
+    type: "메모",
+    category: "개발",
+    subcategory: "AI 에이전트",
+    tags: ["아이디어", "스킬"],
+    summary: "에이전트에게 깃허브에서 쓸 만한 스킬을 찾아 배워 오게 하고, 그 결과 무엇을 할 수 있게 됐는지 설명하게 하면 능력이 늘어난다는 활용 팁입니다.",
+    points: [
+      "프롬프트 예: \"깃허브 가서 쓸 만한 스킬 배워 오고, 네가 뭘 해낼 수 있게 됐는지 설명해 줘.\"",
+      "'피클'과 '뮤즈'가 정확히 어떤 에이전트인지는 확인하지 못했습니다."
+    ],
+    why: "에이전트가 스스로 스킬을 찾아 붙이게 하면 직접 하나씩 설치하지 않아도 됨.",
+    addedAt: "2026-11-03 03:45"
+  },
+  {
+    id: "pollo-ai",
+    title: "Pollo AI · 영상 생성 모델 모음",
+    url: "https://pollo.ai/ko",
+    type: "웹사이트",
+    category: "AI 도구",
+    subcategory: "영상",
+    tags: ["웹 서비스", "앱"],
+    summary: "텍스트·사진·영상을 넣어 AI 영상을 만드는 플랫폼입니다. 여러 영상 생성 모델과 자체 모델을 한곳에서 쓸 수 있고, 한국어 페이지와 iOS 앱이 있습니다.",
+    points: [
+      "텍스트로 영상 만들기(소리 동기화 포함), 사진으로 영상 만들기, 사진을 말하는 아바타 영상으로 바꾸기(최대 2분, 입 모양 동기화)를 지원합니다.",
+      "장면·효과·배경·조명을 텍스트 명령으로 고칠 수 있고, 바이럴 특수효과 템플릿이 150개 넘게 있습니다.",
+      "자체 모델 Pollo 1.5가 있고, 2,000개 이상의 LoRA 모델도 쓸 수 있다고 합니다.",
+      "크레딧제 유료 플랜입니다. 첫 구매 후 3일 안에 50크레딧을 안 썼으면 환불을 요청할 수 있습니다.",
+      "사이트가 봇 차단 중이라 직접 열어 보지는 못했고, 검색 결과의 공식 페이지 설명으로 정리했습니다."
+    ],
+    why: "여러 영상 생성 모델과 효과 템플릿을 한곳에서 써 볼 수 있습니다.",
+    addedAt: "2026-11-03 03:31"
+  },
+  {
+    id: "stack-diagram",
+    title: "stack-diagram · 로고 넣은 구조도 스킬",
+    url: "https://github.com/caru-ini/stack-diagram",
+    type: "레포",
+    category: "개발",
+    subcategory: "Claude Code",
+    tags: ["스킬", "오픈소스", "Claude Code"],
+    summary: "기술 스택을 한 문장으로 설명하면 공식 로고가 들어간 아키텍처 다이어그램을 그려 주는 에이전트 스킬입니다. Claude Code, Codex, Cursor 등에서 쓸 수 있습니다.",
+    points: [
+      "\"Next.js와 Hono API를 Vercel에, DB는 Neon, 인증은 Clerk\"처럼 말하면 서비스 연결 구조를 클라우드 벤더 스타일 다이어그램으로 그립니다.",
+      "로고는 svgl, devicon 등에서 공식 마크를 받아 오고, 색을 바꾸거나 다시 그리지 않습니다. AWS는 AWS 공식 아이콘을 씁니다.",
+      "같은 런타임·벤더·레포에 속한 것을 그룹 박스로 묶고, 주 흐름·내부 연결·배포 관계를 선 종류로 구분합니다.",
+      "화살표가 글자를 지나가지 않게 배치 규칙을 정해 두고, 그린 뒤 PNG로 렌더링해서 직접 확인하게 합니다.",
+      "결과는 폰트와 로고까지 넣은 HTML 파일 하나이고, 라이트·다크 PNG, React 컴포넌트, Claude 아티팩트로도 뽑을 수 있습니다.",
+      "설치: npx skills add caru-ini/stack-diagram. MIT 라이선스, GitHub 스타 약 1천 개입니다. Python 3.9 이상이 필요하고, PNG를 뽑으려면 Playwright가 있어야 합니다."
+    ],
+    why: "기존 다이어그램 스킬은 계층을 섞거나 아이콘이 없어서 한눈에 안 들어왔는데, 이건 로고와 그룹 박스로 구조가 바로 보여서 마음에 듦.",
+    addedAt: "2026-11-03 01:56"
+  },
+  {
+    id: "free-oss-ai-tools",
+    title: "무료 오픈소스 AI 3종으로 구독료 아끼기",
+    url: "",
+    type: "메모",
+    category: "AI 도구",
+    subcategory: "로컬 AI",
+    tags: ["오픈소스"],
+    summary: "매달 나가는 AI 구독료를 줄이려면 내 PC에서 무료로 돌리는 오픈소스부터 써 보자는 메모입니다.",
+    points: [
+      "WhisperX: 음성 인식과 단어 단위 타임스탬프로 자막 싱크를 맞춰 줍니다. 화자 구분도 됩니다. github.com/m-bain/whisperX (스타 약 2.5만, BSD-2)",
+      "ComfyUI: 노드를 연결해서 이미지 생성 흐름을 짜는 디퓨전 모델 도구로, 내 PC에서 무제한으로 돌릴 수 있습니다. github.com/comfyanonymous/ComfyUI (스타 약 14.5만, GPL-3.0)",
+      "Ollama: Qwen, Gemma, DeepSeek 같은 모델을 로컬에서 바로 받아 실행합니다. 인터넷 없이도 돌아갑니다. github.com/ollama/ollama (스타 약 18.6만, MIT)",
+      "주말에 하나씩 설치해 보기."
+    ],
+    why: "구독료가 아깝다고 느껴질 때, 무료 오픈소스만 잘 써도 절반은 아낄 수 있음.",
+    addedAt: "2026-11-03 01:54"
+  },
+  {
+    id: "deepseek-harness-creator-mode",
+    title: "DeepSeek Harness Creator Mode · 말로 플러그인 만들기",
+    url: "https://cdn.deepseek.com/harness/dsh-creator-mode-prompt-collection-en.html",
+    type: "글",
+    category: "개발",
+    subcategory: "AI 에이전트",
+    tags: ["앱", "플러그인"],
+    summary: "DeepSeek Harness에서 원하는 기능을 말로 설명하면 AI가 플러그인을 만들어 앱 안에서 바로 쓰게 해 주는 기능입니다. 링크는 데모 영상 7개에 쓴 프롬프트 모음입니다.",
+    points: [
+      "데모 예시: 유명 건축물 3D 갤러리, Transformer 계산 과정 3D 시각화, 앱 전체 테마 바꾸기(픽셀 스타일 포함), 포스터 디자인 작업대, 영상 편집 작업대 등.",
+      "프롬프트를 복사해서 DeepSeek Harness에서 'Creator Mode'를 고르고 넣으면 같은 플러그인을 다시 만들어 볼 수 있습니다.",
+      "일부 플러그인은 여러 번 대화로 다듬은 결과라서, 프롬프트 한 번으로 영상과 똑같이 나오지는 않을 수 있다고 적혀 있습니다.",
+      "프롬프트는 영어와 중국어로 함께 제공됩니다."
+    ],
+    why: "사용자가 AI 도구에 맞춰 일하는 게 아니라, AI 도구 자체를 원하는 방식으로 바꿔 쓸 수 있다는 점이 흥미롭습니다.",
+    addedAt: "2026-11-03 01:51"
+  },
+  {
+    id: "vidogrid",
+    title: "VidoGrid · 무료 영상 생성 스튜디오",
+    url: "https://vidogrid.ai/",
+    type: "웹사이트",
+    category: "AI 도구",
+    subcategory: "영상",
+    tags: ["웹 서비스"],
+    summary: "Veo, Sora, Kling, Grok, Imagen 같은 여러 생성 모델로 영상·이미지·음성·음악을 한 곳에서 만드는 AI 스튜디오 사이트입니다.",
+    points: [
+      "사이트 설정을 보면 지금은 무료 사용자에게도 Grok 영상 생성과 Veo 3 Fast, 음성·대화 생성이 열려 있습니다. Sora 2는 무료 사용자에게 막혀 있습니다.",
+      "결제 수단으로 암호화폐를 받습니다.",
+      "무료로 열어 둔 모델은 언제든 바뀔 수 있습니다."
+    ],
+    why: "그록이랑 베오 3를 무료로 생성할 수 있는 사이트. 오래 못 갈 듯 ㅎㅎ",
+    addedAt: "2026-11-03 01:50"
+  },
+  {
+    id: "deepseek-superagent",
+    title: "dsh-superagent · 딥시크 능동형 코딩 에이전트",
+    url: "https://github.com/deepseek-ai/dsh-superagent-prototype",
+    type: "레포",
+    category: "개발",
+    subcategory: "AI 에이전트",
+    tags: ["오픈소스"],
+    summary: "딥시크가 공개한 연구용 프로토타입으로, GitHub 레포 하나를 맡아 요청이 오면 스스로 작업 항목을 만들고 처리해서 PR 같은 결과로 답하는 능동형 코딩 에이전트입니다.",
+    points: [
+      "DeepSeek Harness용 번들로 동작하고, GitHub(선택적으로 Feishu)를 듣고 있다가 허용된 사람이 일을 맡기면 작업을 시작합니다.",
+      "작업마다 별도 에이전트 세션과 폴더에서 처리하고, 원래 대화에 결과를 답합니다. 사람이 봐야 할 일은 웹 패널에 모아 보여 줍니다.",
+      "원칙은 '사람의 주의는 최소로, 가치는 최대로'입니다. 요청받았거나 팀이 정한 규칙이 허용할 때만 움직이고, 누군가 행동해야 할 때만 말합니다.",
+      "설치는 단계가 많아서, 코딩 에이전트에게 SETUP.md를 읽고 같이 설치하자고 하면 질문을 하나씩 하며 진행합니다.",
+      "딥시크 공식 제품이 아닌 연구용 코드이고, 글에서 말한 설계 일부는 아직 구현되지 않았다고 명시합니다. MIT 라이선스, GitHub 스타 약 1.2만 개입니다.",
+      "소개 글의 '처리 시간 47% 단축', '슬랙 연동'은 README에서 확인하지 못했습니다. README에는 GitHub과 Feishu만 나옵니다."
+    ],
+    why: "작업을 쪼개 병렬로 돌리는 오케스트레이션 구조와, 사람의 주의를 아끼는 설계 원칙이 참고할 만합니다.",
+    addedAt: "2026-11-02 22:58"
+  },
+  {
+    id: "memo-aside-banana-viral",
+    title: "어사이드로 빠나나 써서 바이럴 만들기",
+    url: "",
+    type: "메모",
+    category: "AI 도구",
+    subcategory: "브라우저 에이전트",
+    tags: ["아이디어"],
+    summary: "Aside 브라우저로 '빠나나'에 웹 로그인해서 바이럴 콘텐츠를 뽑아 보자는 아이디어 메모입니다.",
+    points: [
+      "Aside는 로그인해 둔 웹사이트를 그대로 쓰기 때문에, 별도 연동 없이 다른 AI 서비스 화면을 직접 조작해 결과물을 뽑을 수 있습니다.",
+      "'빠나나'가 정확히 어떤 서비스인지는 확인하지 못했습니다. 구글 이미지 모델 '나노 바나나(Nano Banana)'를 말한 것일 가능성이 있습니다.",
+      "함께 보기: Aside (AI 브라우저), Hypit 노트."
+    ],
+    why: "어사이드로 빠나나 들어와서 쓴다면? 어?! 빠나나도 있구나. 액션!! 바이럴 만들러 갑니다.",
+    addedAt: "2026-11-02 22:43"
+  },
+  {
+    id: "aside-browser",
+    title: "Aside · 로그인한 채 일하는 AI 브라우저",
+    url: "https://aside.com/",
+    type: "도구",
+    category: "AI 도구",
+    subcategory: "브라우저 에이전트",
+    tags: ["앱", "Claude Code", "Codex"],
+    summary: "MCP 같은 연동을 따로 세팅하지 않고, 내가 로그인해 둔 웹사이트와 계정을 그대로 써서 일을 처리하는 AI 브라우저입니다. Y Combinator 투자를 받은 Aside Computer가 만들었습니다.",
+    points: [
+      "크로미움 기반 데스크탑 브라우저 앱입니다. 크롬 확장 프로그램이 아닙니다.",
+      "이메일, 대시보드, 사내 툴에 직접 로그인해서 댓글·답장·후속 연락, 문서·스프레드시트 작업까지 대신 처리합니다.",
+      "로그인은 자동완성으로 하고, 비밀번호를 AI에게 보여 주지 않는다고 합니다.",
+      "ChatGPT나 Claude 구독을 그대로 쓰거나 API 키를 넣어 쓸 수 있습니다. 작업 기록과 메모리는 내 기기에만 저장된다고 합니다.",
+      "Claude Code나 Codex에서는 Aside를 MCP나 CLI로 붙여서 코딩 에이전트에게 브라우저를 쓰게 할 수 있습니다.",
+      "브라우저 에이전트 벤치마크 3개에서 1위를 했다고 홍보하지만, 회사가 직접 밝힌 수치입니다."
+    ],
+    why: "요즘 누가 MCP 쓰냐, 어사이드로 웹 로그인해서 달달하게 뽑아내지. (MCP는 거의 안 써 봄)",
+    addedAt: "2026-11-02 22:40"
+  },
+  {
+    id: "lemo-opuscar",
+    title: "Lemo-Opuscar · 코드로 영상 만드는 스킬",
+    url: "https://github.com/lemomo-ai/lemo-opuscar",
+    type: "레포",
+    category: "AI 도구",
+    subcategory: "영상",
+    tags: ["플러그인", "오픈소스", "Claude Code"],
+    summary: "영상 생성 AI 없이 Claude Code가 감독이 되어 장면, 애니메이션, 카메라 움직임, 음악, 내레이션까지 전부 코드로 만들어 영상을 완성하게 하는 스타일 툴박스입니다.",
+    points: [
+      "바로 쓸 수 있는 영상 스타일 66가지가 있고, 스타일마다 스타일 프롬프트와 코드로만 만든 데모 영상이 붙어 있습니다.",
+      "수채화·유화 애니메이션, 3D·모션그래픽, 뉴스·다큐, 데이터 시각화, 제품 분해·기술 설명 등 다양한 스타일을 지원하고, 기존 스타일을 고치거나 내 스타일을 새로 만들어 저장할 수도 있습니다.",
+      "화면은 canvas·WebGL 페이지를 프레임 단위로 렌더링하고, 음악은 무료 샘플 라이브러리로 작곡하며, 내레이션은 TTS로 만듭니다. 영상 생성 모델이나 스톡 영상은 쓰지 않습니다.",
+      "\"우리 가족 커피 농장을 수채화 스타일로 45초짜리 영상 만들어 줘\"처럼 주제와 스타일만 말하면 스토리보드부터 완성 영상까지 만듭니다.",
+      "설치: claude plugin marketplace add lemomo-ai/lemo-opuscar 후 claude plugin install lemo-opuscar@lemolab. Node.js와 FFmpeg가 필요합니다.",
+      "Claude Opus 5.5에 맞춰 조정되어 있어서 다른 모델로는 스타일이 잘 안 나올 수 있습니다. MIT 라이선스, GitHub 스타 약 1.1만 개입니다."
+    ],
+    why: "영상 생성 AI 비용 없이 코드만으로 설명 영상이나 데이터 영상을 만들 수 있습니다.",
+    addedAt: "2026-11-02 22:36"
+  },
+  {
+    id: "speridlabs-idol",
+    title: "Idol · 사진 1장으로 3D 만들기",
+    url: "https://github.com/speridlabs/idol-sdk",
+    type: "레포",
+    category: "AI 도구",
+    subcategory: "3D",
+    tags: ["모델", "오픈소스"],
+    summary: "Speridlabs가 공개한 모델로, 물체 사진 한 장을 넣으면 사진에 안 보이던 옆면과 뒷면까지 채워서 3D 가우시안 스플랫으로 만들어 줍니다.",
+    points: [
+      "사진, 렌더 이미지, AI 생성 이미지 모두 넣을 수 있고, 배경 제거와 구도 맞추기를 알아서 합니다. 실사 사진은 --mode real로 돌립니다.",
+      "모델은 약 0.66B(DiT 370M + 디코더 288M)로 가볍고, VRAM 7.2GB 정도면 일반 GPU에서 2초 안에 돌아갑니다.",
+      "가우시안 개수를 3만~100만 개 사이에서 고를 수 있어서 웹용 가벼운 에셋부터 고해상도까지 용도에 맞게 뽑을 수 있습니다.",
+      "결과는 표준 3DGS .ply 파일이라 아무 가우시안 스플랫 뷰어에서 열 수 있습니다.",
+      "코드와 가중치는 Apache-2.0으로 공개되어 있고, Hugging Face 웹 데모로 설치 없이 먼저 써 볼 수 있습니다. 로컬에서 돌리려면 DINOv3와 FLUX.2-dev 접근 권한을 먼저 받아야 합니다."
+    ],
+    why: "3D 모델링 없이 사진 한 장으로 3D 에셋을 만들 수 있어서 3D 작업 시간을 크게 줄일 수 있습니다. 웹 데모부터 돌려 볼 만합니다.",
+    addedAt: "2026-11-02 22:35"
+  },
+  {
+    id: "hypit",
+    title: "Hypit · 잘나가는 쇼츠 구조 복제",
+    url: "https://github.com/hypit-ai/hypit",
+    type: "레포",
+    category: "AI 도구",
+    subcategory: "영상",
+    tags: ["스킬", "Claude Code", "Codex"],
+    summary: "잘나가는 쇼츠를 하나 넣으면 AI 에이전트가 컷·자막·B롤·효과를 뜯어서 같은 구조의 영상 워크플로로 다시 만들어 주는 도구입니다. Claude Code나 Codex에 스킬로 붙여서 씁니다.",
+    points: [
+      "영상을 초 단위가 아니라 대사(단어) 단위로 적는 SVML이라는 형식을 씁니다. 그래서 대본만 바꾸면 컷과 자막이 알아서 맞춰집니다.",
+      "얼굴, 대사, B롤을 바꿔 명령 한 번에 변형 영상을 여러 개 뽑을 수 있습니다.",
+      "클론 말고도 템플릿에서 시작하거나, 원하는 영상을 말로 설명해서 처음부터 만들 수도 있습니다.",
+      "생성 모델 없이 자막·모션 그래픽·코드로 그린 화면만으로도 영상을 완성할 수 있습니다. 생성 모델을 쓰면 그 서비스 요금은 따로 듭니다.",
+      "예제(축구 랭킹 쇼츠, 팟캐스트 클립, 길거리 인터뷰)는 한 편에 약 1달러 정도 들었다고 적혀 있습니다.",
+      "설치: npx skills add hypit-ai/hypit -g. Hypit 자체는 무료이고 GitHub 스타 약 2.7만 개입니다."
+    ],
+    why: "직접 써 보니 편했음. 다만 다들 이걸 쓰면 쇼츠가 다 똑같아질 것 같음.",
+    addedAt: "2026-11-02 22:32"
+  },
+  {
+    id: "oh-my-hermes",
+    title: "oh-my-hermes · Hermes 병렬 실행 레이어",
+    url: "https://github.com/rlaope/oh-my-hermes",
+    type: "레포",
+    category: "개발",
+    subcategory: "AI 에이전트",
+    tags: ["오픈소스"],
+    summary: "Nous Research의 Hermes Agent 위에 얹는 운영 레이어입니다. Hermes와 평소처럼 대화하면 작업을 여러 갈래로 나눠 갈래마다 맞는 스킬과 모델을 골라 병렬로 돌립니다.",
+    points: [
+      "/dag-ulw를 치면 목표를 작은 노드 그래프로 쪼개 준비된 노드부터 병렬로 실행하고, 별도 노드가 목표 달성 여부를 검증한 뒤 보고합니다.",
+      "작업 갈래마다 ultrabrain, deep, quick 같은 분류를 붙여 모델과 추론 강도를 정합니다. 모델이 거절되면 조용히 낮추지 않고 다음 모델로 넘어갑니다.",
+      "프론트엔드, 백엔드, 보안 리뷰 등 omh-* 전문 스킬 100여 개를 라우터가 알아서 불러옵니다.",
+      "LSP로 정의·참조·이름 바꾸기를 의미 기준으로 처리합니다(기본은 꺼져 있음).",
+      "기억할 내용을 하나씩 이유와 함께 남기고, 테스트·리뷰·CI를 실제로 통과해야만 '검증됨'으로 표시합니다.",
+      "MIT 라이선스, GitHub 스타 약 5천 개입니다. 설치는 install.sh 실행 후 omh setup입니다."
+    ],
+    why: "에이전트 작업을 병렬 그래프로 나눠 돌리고, 계획만 한 걸 완료라고 보고하지 않게 막는 방식이 참고할 만합니다.",
+    addedAt: "2026-11-02 22:30"
+  },
+  {
+    id: "stageshow",
+    title: "Stageshow · 가짜 제품 UI 다듬는 스킬",
+    url: "https://github.com/benjitaylor/skills",
+    type: "레포",
+    category: "개발",
+    subcategory: "Claude Code",
+    tags: ["스킬", "Claude Code", "Codex"],
+    summary: "디자이너 벤지 테일러(Benji Taylor)가 공개한 에이전트 스킬입니다. 마케팅 페이지에 들어갈 가짜 제품 UI 일러스트와 커서 데모 애니메이션을 실제 제품처럼 보이게 React로 만들어 줍니다.",
+    points: [
+      "브라우저·앱 창, 대시보드, 폰, 알림, 터미널, 벤토 그리드, 커서가 움직이는 워크스루를 정지 이미지나 짧은 애니메이션으로 만듭니다.",
+      "실패 유형 다섯 가지(너무 빽빽함, 와이어프레임 같음, 창을 통째로 축소해 박스에 넣음, 위계 없이 평평함, 밋밋함)를 정해 두고 피하게 합니다.",
+      "핵심 원칙은 '실제 제품처럼 보이되, 보는 사람에게 필요한 만큼만 단순하게, 의도를 갖고 자르고, 모든 움직임에 이유가 있게'입니다.",
+      "코드 전에 배치·초점 대상·동작·결과·뺄 것을 먼저 계획하게 하고, 결과물을 녹화해서 에이전트가 스스로 확인하는 도구도 들어 있습니다.",
+      "설치: npx skills add benjitaylor/skills --skill stageshow. Claude Code, Codex, Gemini 등에서 쓸 수 있습니다.",
+      "한 번에 완벽하게 나오지는 않아서 피드백을 몇 번 주며 다듬어야 합니다."
+    ],
+    why: "AI가 만든 UI 목업이 티 나게 어색한 문제를, 실력 있는 디자이너의 기준으로 다듬게 해 줍니다. 랜딩 페이지나 포트폴리오에 넣을 제품 이미지를 만들 때 바로 쓸 만합니다.",
+    addedAt: "2026-11-02 22:14"
+  },
+  {
+    id: "diagram-design",
+    title: "Diagram Design · 다이어그램 45종 스킬",
+    url: "https://github.com/cathrynlavery/diagram-design",
+    type: "레포",
+    category: "개발",
+    subcategory: "Claude Code",
+    tags: ["플러그인", "오픈소스", "Claude Code"],
+    summary: "Claude Code·Codex·Cursor 같은 코딩 에이전트에게 말로 요청하면 다이어그램을 HTML+SVG 파일 하나로 깔끔하게 그려 주는 에이전트 스킬입니다.",
+    points: [
+      "아키텍처, 시퀀스, 플로차트, 사분면, 간트, ER 등 45가지 다이어그램 유형을 지원합니다.",
+      "\"프론트·백엔드·DB·Redis로 아키텍처 그려줘\"처럼 평소 말로 요청하면 에이전트가 유형을 골라 .html 파일 하나로 만듭니다.",
+      "내 사이트 주소를 주면 색과 폰트를 가져와서 이후 다이어그램을 그 브랜드에 맞춥니다.",
+      "Mermaid, draw.io, Excalidraw 파일을 가져와 다시 그리거나, 결과를 PNG·SVG로 내보낼 수 있습니다.",
+      "Claude Code에서는 /plugin marketplace add cathrynlavery/diagram-design 후 설치하면 됩니다. MIT 라이선스이고 GitHub 스타 약 6.4만 개입니다."
+    ],
+    why: "Mermaid 기본 스타일처럼 투박하지 않은, 디자이너 감성의 다이어그램을 에이전트에게 바로 뽑아낼 수 있습니다.",
+    addedAt: "2026-11-02 17:52"
+  },
+  {
+    id: "playwright-plugin",
+    title: "Playwright · Claude가 브라우저 직접 조작",
+    url: "https://claude.com/ko/marketplace/plugins/playwright",
+    type: "도구",
+    category: "개발",
+    subcategory: "Claude Code",
+    tags: ["플러그인", "MCP", "Claude Code"],
+    summary: "Microsoft가 만든 브라우저 자동화 MCP 서버를 Claude Code 플러그인으로 설치할 수 있게 한 것입니다. Claude가 웹페이지를 직접 열고 클릭·입력·스크린샷을 하면서 테스트까지 돌릴 수 있습니다.",
+    points: [
+      "스크린샷 대신 페이지의 접근성 트리(구조화된 데이터)를 읽고 조작해서, 비전 모델 없이도 빠르고 안정적으로 동작합니다.",
+      "URL 이동, 클릭, 폼 입력, 파일 업로드, 대화상자 처리, 스크린샷, PDF 생성, 커스텀 Playwright 스크립트 실행을 지원합니다.",
+      "탭 관리, 네트워크 요청 확인, 콘솔 메시지 조회, E2E 테스트용 검증 도구도 들어 있습니다.",
+      "\"example.com 가서 스크린샷 찍어줘\", \"결제 흐름 E2E 테스트 돌려줘\"처럼 자연어로 요청하면 됩니다.",
+      "Claude 마켓플레이스 기준 설치 수 약 32만 건으로 많이 쓰이는 플러그인입니다."
+    ],
+    why: "만든 웹페이지를 Claude가 직접 브라우저로 열어 확인하고 테스트하게 할 수 있어서, 화면 확인을 손으로 하지 않아도 됩니다.",
+    addedAt: "2026-11-02 12:23"
+  },
+  {
+    id: "ruff-with-claude-code",
+    title: "Ruff + Claude Code · 파이썬 린트 자동화",
+    url: "https://pydevtools.com/handbook/how-to/how-to-configure-ruff-with-claude-code/",
+    type: "글",
+    category: "개발",
+    subcategory: "Claude Code",
+    tags: ["Claude Code"],
+    summary: "Python 린터·포매터인 Ruff를 Claude Code 작업 흐름에 연결하는 방법입니다. CLAUDE.md 지시, Astral 플러그인, 편집 후 자동 실행 Hook, 커밋 전 pre-commit 검사의 네 단계로 나뉘고, 필요한 것만 골라 쓰면 됩니다.",
+    points: [
+      "기본 명령: 검사 `ruff check .` · 자동 수정 `ruff check --fix .` · 포맷 `ruff format .` (uv 프로젝트면 앞에 `uv run`). 규칙은 pyproject.toml의 [tool.ruff]에 둡니다.",
+      "CLAUDE.md: 위 명령을 적어 두고 \"Black·flake8·isort는 쓰지 말 것\"처럼 실제로 틀리는 부분만 지시합니다.",
+      "Astral 플러그인: Claude Code에서 `/plugin marketplace add astral-sh/claude-code-plugins` → `/plugin install astral@astral-sh`. 설치하면 `/astral:ruff` 스킬로 최신 사용법과 Black·flake8에서 옮기는 방법을 불러올 수 있습니다(uv, ty 스킬도 함께 들어 있음).",
+      "PostToolUse Hook: Claude가 .py 파일을 Write/Edit하면 `ruff check --fix`와 `ruff format`이 자동으로 돌고, 실패하면 오류 내용이 Claude에게 전달됩니다. 설정은 .claude/settings.json에 등록합니다.",
+      "pre-commit: astral-sh/ruff-pre-commit을 .pre-commit-config.yaml에 넣으면 Claude가 아닌 사람이 커밋할 때도 Ruff 검사가 걸립니다.",
+      "원본 메모에는 \"Stop 훅\"으로 적혀 있었지만, 출처 글에서 쓰는 방식은 편집 직후 실행되는 PostToolUse 훅입니다."
+    ],
+    why: "Python 프로젝트에서 Claude가 짠 코드를 매번 손으로 정리하지 않고, 수정할 때마다 자동으로 린트·포맷되게 만드는 설정입니다.",
+    addedAt: "2026-11-02"
+  },
+  {
+    id: "bigjpg",
+    title: "Bigjpg · AI 이미지 최대 16배 확대",
+    url: "https://bigjpg.com/",
+    type: "웹사이트",
+    category: "AI 도구",
+    subcategory: "이미지 편집",
+    tags: ["웹 서비스"],
+    summary: "작은 이미지를 AI로 최대 16배까지 크게 키워 주는 업스케일링 서비스입니다. 픽셀만 늘리지 않고 선과 디테일을 복원해서 깨지지 않게 확대합니다.",
+    points: [
+      "2x·4x·8x·16x 배율로 확대할 수 있고, 노이즈 제거도 함께 합니다.",
+      "일러스트·애니 그림과 사진 둘 다에 맞춰져 있습니다.",
+      "AI 사진 복원, AI 동영상 화질 개선 같은 도구도 따로 있습니다.",
+      "API가 있어서 Python으로 여러 장을 한 번에 확대할 수 있습니다.",
+      "로그인하면 더 많은 이미지를 더 빠르게 처리할 수 있습니다."
+    ],
+    why: "해상도가 낮은 이미지나 AI로 만든 이미지를 인쇄용·썸네일용 크기로 키울 때 바로 쓸 수 있습니다.",
+    addedAt: "2026-11-02 12:14"
+  },
+  {
+    id: "rikyu-ai",
+    title: "Rikyū · 말로 만드는 로고·브랜딩",
+    url: "https://rikyu.ai/ko",
+    type: "웹사이트",
+    category: "AI 도구",
+    subcategory: "디자인",
+    tags: ["웹 서비스", "MCP"],
+    summary: "말로 요청하면 로고·브랜드 디자인을 만들어 주는 AI 디자인 서비스입니다. 몇 문장만으로 브랜드 하나를 완성하는 흐름을 내세웁니다.",
+    points: [
+      "\"동네 베이커리 로고 만들어 줘\"처럼 자연어로 요청하면 로고·카드 같은 디자인 결과물이 나옵니다.",
+      "MCP를 지원해서 Claude, Codex, Cursor 안에서 바로 디자인을 만들고 프로젝트에 가져다 쓸 수 있습니다.",
+      "요금: Free $0(가입 시 3,000크레딧, 개인 용도) · Pro $20/월(16,000크레딧) · Max $50/월(48,000크레딧). Basic $5는 신규 가입이 종료됐습니다.",
+      "상업적으로 쓰려면 유료 플랜이 필요합니다."
+    ],
+    why: "디자인을 직접 하지 않고 AI에게 맡기는 도구입니다. Claude에 MCP로 붙이면 작업 흐름 안에서 로고나 브랜드 자산을 바로 뽑을 수 있다는 점이 핵심입니다.",
+    addedAt: "2026-11-02"
+  }
+];
+// ===== 노트 데이터 끝 =====
+// ===== 브리핑 시작 (note.py brief가 바꿉니다) =====
+window.BRIEF = {"title": "이번 주 브리핑", "headline": "이번 주엔 AI에게 맡기기 전에 열어 둘 레퍼런스와, 에이전트가 직접 만지는 CLI를 모았어요.", "body": "화면 쪽은 움직이는 UI·서체·목업처럼 '무엇을 보여 줄지' 먼저 고르는 사이트가 많았고, 개발 쪽은 Unity와 Cloudflare가 에이전트용 CLI를 내놓으면서 게임 테스트와 배포까지 맡길 수 있게 됐어요. 지난주에 모은 검수 도구들과 이어 보면, 만들기·검사·배포가 모두 에이전트 손으로 넘어가는 흐름이에요.", "themes": [{"title": "프롬프트보다 레퍼런스 먼저", "text": "움직이는 UI를 프롬프트째 복사하거나, 서체·애니메이션·목업을 먼저 골라 두면 AI 결과물이 덜 뻔해져요.", "ids": ["designbookmark-motion", "ai-web-build-references", "design-asset-sites-4", "giting-ui-menu"]}, {"title": "에이전트가 직접 만지는 CLI", "text": "Unity 에디터를 조작해 플레이 테스트까지 하고, Cloudflare API 2,900개 명령을 말로 찾아 배포까지 해요.", "ids": ["unity-cli", "cloudflare-cf-cli", "scenario-agent-skills"]}, {"title": "움직여 보며 배우기", "text": "시스템 설계를 그림을 직접 넘기며 배우는 강의예요. 설명을 듣기보다 조작해 보고 결과를 확인하는 방식이 늘고 있어요.", "ids": ["designed-to-scale", "rea-video"]}], "next": [{"text": "DesignBookmark에서 마음에 드는 모션 하나를 골라 코난 노트 버튼에 붙여 보기", "id": "designbookmark-motion"}, {"text": "Cloudflare CLI를 깔고 Claude Code에게 기존 사이트 DNS·배포 상태를 확인시켜 보기", "id": "cloudflare-cf-cli"}, {"text": "Designed to Scale에서 로드 밸런싱·캐싱 두 과정만 먼저 넘겨 보기", "id": "designed-to-scale"}], "updatedAt": "2026-11-20 03:28"};
+// ===== 브리핑 끝 =====
+</script>
+<script>
+  // NOTES 배열 순서 = 최신순. addedAt은 "YYYY-MM-DD" 또는 "YYYY-MM-DD HH:mm"
+  // 담아둔 항목(db inbox)은 "정리 전"으로 바로 보이고, 정리 요청한 것만 Claude가 정리한다.
+  const PENDING = "정리 전";
+  // 소분류마다 Phosphor fill 아이콘(MIT)과 색 클래스. 새 소분류는 CAT에 추가하고, 없으면 회색 기본 아이콘으로 보인다.
+  const P = {"browser": "M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Z", "cpu": "M104,104h48v48H104Zm136,48a8,8,0,0,1-8,8H216v40a16,16,0,0,1-16,16H160v16a8,8,0,0,1-16,0V216H112v16a8,8,0,0,1-16,0V216H56a16,16,0,0,1-16-16V160H24a8,8,0,0,1,0-16H40V112H24a8,8,0,0,1,0-16H40V56A16,16,0,0,1,56,40H96V24a8,8,0,0,1,16,0V40h32V24a8,8,0,0,1,16,0V40h40a16,16,0,0,1,16,16V96h16a8,8,0,0,1,0,16H216v32h16A8,8,0,0,1,240,152ZM168,96a8,8,0,0,0-8-8H96a8,8,0,0,0-8,8v64a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8Z", "cube": "M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,120,47.65,76,128,32l80.35,44Zm8,99.64V133.83l80-43.78v85.76Z", "film-slate": "M216,104H102.09L210,75.51a8,8,0,0,0,5.68-9.84l-8.16-30a15.93,15.93,0,0,0-19.42-11.13L35.81,64.74a15.75,15.75,0,0,0-9.7,7.4,15.51,15.51,0,0,0-1.55,12L32,111.56c0,.14,0,.29,0,.44v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V112A8,8,0,0,0,216,104ZM192.16,40l6,22.07L164.57,71,136.44,54.72ZM77.55,70.27l28.12,16.24-59.6,15.73-6-22.08Z", "image": "M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM156,88a12,12,0,1,1-12,12A12,12,0,0,1,156,88Zm60,112H40V160.69l46.34-46.35a8,8,0,0,1,11.32,0h0L165,181.66a8,8,0,0,0,11.32-11.32l-17.66-17.65L173,138.34a8,8,0,0,1,11.31,0L216,170.07V200Z", "layout": "M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H216V96H40ZM216,200H112V112H216v88Z", "palette": "M200.77,53.89A103.27,103.27,0,0,0,128,24h-1.07A104,104,0,0,0,24,128c0,43,26.58,79.06,69.36,94.17A32,32,0,0,0,136,192a16,16,0,0,1,16-16h46.21a31.81,31.81,0,0,0,31.2-24.88,104.43,104.43,0,0,0,2.59-24A103.28,103.28,0,0,0,200.77,53.89ZM84,168a12,12,0,1,1,12-12A12,12,0,0,1,84,168Zm0-56a12,12,0,1,1,12-12A12,12,0,0,1,84,112Zm44-24a12,12,0,1,1,12-12A12,12,0,0,1,128,88Zm44,24a12,12,0,1,1,12-12A12,12,0,0,1,172,112Z", "robot": "M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48ZM172,96a12,12,0,1,1-12,12A12,12,0,0,1,172,96ZM96,184H80a16,16,0,0,1,0-32H96ZM84,120a12,12,0,1,1,12-12A12,12,0,0,1,84,120Zm60,64H112V152h32Zm32,0H160V152h16a16,16,0,0,1,0,32Z", "terminal-window": "M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm-91,94.25-40,32a8,8,0,1,1-10-12.5L107.19,128,75,102.25a8,8,0,1,1,10-12.5l40,32a8,8,0,0,1,0,12.5ZM176,168H136a8,8,0,0,1,0-16h40a8,8,0,0,1,0,16Z", "house": "M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z", "lightning": "M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z", "storefront": "M231.69,93.81,217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.81A7.94,7.94,0,0,0,24,96v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96A7.94,7.94,0,0,0,231.69,93.81ZM88,112a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8H88Zm64,0a24,24,0,0,1-48,0v-8h48Zm64,0a24,24,0,0,1-11.07,20.2,8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48Z", "megaphone": "M200,72H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48,48,0,0,0,200,72ZM179,207.89l0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z", "heartbeat": "M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0c-3.35-1.8-63.55-34.69-92.68-80.89A4,4,0,0,1,34.92,144H72a8,8,0,0,0,6.66-3.56l9.34-14,25.34,38a8,8,0,0,0,9.16,3.16,8.23,8.23,0,0,0,4.28-3.34L140.28,144H160a8,8,0,0,0,8-8.53,8.18,8.18,0,0,0-8.25-7.47H136a8,8,0,0,0-6.66,3.56l-9.34,14-25.34-38a8,8,0,0,0-9.17-3.16,8.25,8.25,0,0,0-4.27,3.34L67.72,128H23.53a4,4,0,0,1-3.83-2.81A76.93,76.93,0,0,1,16,102,62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z", "smiley": "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM92,96a12,12,0,1,1-12,12A12,12,0,0,1,92,96Zm82.92,60c-10.29,17.79-27.39,28-46.92,28s-36.63-10.2-46.92-28a8,8,0,1,1,13.84-8c7.47,12.91,19.21,20,33.08,20s25.61-7.1,33.08-20a8,8,0,1,1,13.84,8ZM164,120a12,12,0,1,1,12-12A12,12,0,0,1,164,120Z", "cloud": "M160.06,40A88.1,88.1,0,0,0,81.29,88.67h0A87.48,87.48,0,0,0,72,127.73,8.18,8.18,0,0,1,64.57,136,8,8,0,0,1,56,128a103.66,103.66,0,0,1,5.34-32.92,4,4,0,0,0-4.75-5.18A64.09,64.09,0,0,0,8,152c0,35.19,29.75,64,65,64H160a88.09,88.09,0,0,0,87.93-91.48C246.11,77.54,207.07,40,160.06,40Z", "graduation-cap": "M176,207.24a119,119,0,0,0,16-7.73V240a8,8,0,0,1-16,0Zm11.76-88.43-56-29.87a8,8,0,0,0-7.52,14.12L171,128l17-9.06Zm64-29.87-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V130.67L171,128l-43,22.93L43.83,106l0,0L25,96,128,41.07,231,96l-18.78,10-.06,0L188,118.94a8,8,0,0,1,4,6.93v73.64a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12Z", "bookmarks": "M192,24H96A16,16,0,0,0,80,40V56H64A16,16,0,0,0,48,72V224a8,8,0,0,0,12.65,6.51L112,193.83l51.36,36.68A8,8,0,0,0,176,224V184.69l19.35,13.82A8,8,0,0,0,208,192V40A16,16,0,0,0,192,24Zm0,152.46L176,165V72a16,16,0,0,0-16-16H96V40h96Z", "tray": "M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V168H76.69L96,187.32A15.89,15.89,0,0,0,107.31,192h41.38A15.86,15.86,0,0,0,160,187.31L179.31,168H208v40Z"};
+  const CAT = {
+    "영상": ["c-video", P["film-slate"]], "브라우저 에이전트": ["c-browser", P.browser], "3D": ["c-cube", P.cube],
+    "로컬 AI": ["c-local", P.cpu], "디자인": ["c-design", P.palette], "이미지 편집": ["c-image", P.image],
+    "Claude Code": ["c-claude", P["terminal-window"]], "AI 에이전트": ["c-agent", P.robot], "웹 프론트엔드": ["c-web", P.layout],
+    "업무 자동화": ["c-auto", P.lightning], "서비스 레퍼런스": ["c-shop", P.storefront], "콘텐츠 기획": ["c-content", P.megaphone],
+    "건강": ["c-health", P.heartbeat], "캐릭터": ["c-char", P.smiley],
+    "배포": ["c-deploy", P.cloud], "학습": ["c-learn", P["graduation-cap"]], "레퍼런스 사이트": ["c-ref", P.bookmarks],
+  };
+  const catOf = (n) => CAT[n.subcategory] || ["c-etc", P.tray];
+  const fill = (d) => `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+  const LINK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>`;
+  const CLOSE = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
+  const OUT = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>`;
+
+  const allNotes = (window.NOTES || []).slice();
+  const removed = new Set(); // 페이지에서 삭제한 노트 id (db "removed" 컬렉션)
+  let pend = [];             // 정리 전 항목
+  let notes = allNotes;
+  let removedCol = null, inbox = null;
+  // view: "home"(요약 대시보드) | "list"(노트 목록)
+  const state = { view: "home", cat: null, sub: null, tag: null, q: "" };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // 저장 시각(addedAt)은 한국 시간이므로, 오늘·어제 판단과 인박스 시각도 기기 시간대가 아니라 한국 시간으로 계산한다
+  const KST = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const kst = (d) => {
+    const p = Object.fromEntries(KST.formatToParts(d).map((x) => [x.type, x.value]));
+    return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+  };
+  const ymd = (d) => kst(d).slice(0, 10);
+  const fmtIso = (iso) => {
+    const d = new Date(iso); if (isNaN(d)) return "";
+    return kst(d);
+  };
+  const dayOf = (s) => (String(s || "").match(/^\d{4}-\d{2}-\d{2}/) || [""])[0];
+  const timeOf = (s) => (String(s || "").match(/[ T](\d{2}:\d{2})/) || [])[1] || "";
+  function dayLabel(day) {
+    if (!day) return "날짜 없음";
+    const today = ymd(new Date()), yest = ymd(new Date(Date.now() - 864e5));
+    if (day === today) return "오늘";
+    if (day === yest) return "어제";
+    const [y, m, d] = day.split("-").map(Number);
+    return (String(y) === today.slice(0, 4) ? "" : `${y}년 `) + `${m}월 ${d}일`;
+  }
+  const fmtSaved = (s) => {
+    const day = dayOf(s); if (!day) return "";
+    const [y, m, d] = day.split("-").map(Number);
+    return `${String(y) === ymd(new Date()).slice(0, 4) ? "" : y + "년 "}${m}월 ${d}일${timeOf(s) ? " " + timeOf(s) : ""}`;
+  };
+  // 제목 "대상 · 한 줄 정체"를 이름과 정체로 나눈다. 구분자가 없으면 이름만.
+  const splitTitle = (t) => {
+    const [name, ...rest] = String(t || "").split(" · ");
+    return [name, rest.join(" · ")];
+  };
+
+  function toPendingNote(id, v) {
+    const text = String(v.text || "").trim();
+    let url = "", title = Array.from(text).slice(0, 40).join("");
+    try {
+      const u = new URL(text);
+      if (/^https?:$/.test(u.protocol)) { url = text; title = u.hostname.replace(/^www\./, "") + (u.pathname.length > 1 ? u.pathname : ""); }
+    } catch {}
+    return {
+      id: "inbox:" + id, docId: id, pending: true, wantSort: !!v.wantSort,
+      title, url, text, note: v.note || "", category: PENDING, type: url ? "링크" : "메모",
+      summary: v.note || (url ? "" : text), tags: [], addedAt: fmtIso(v.createdAt),
+    };
+  }
+
+  // 정리 전 항목은 링크/메모 아이콘, 시트 안에서는 회색 칸(c-etc)으로 보이게 한다
+  function tileHtml(n, inSheet) {
+    if (n.pending) return `<span class="tile ${inSheet ? "c-etc" : "pend"}">${n.url ? LINK : fill(P.tray)}</span>`;
+    return `<span class="tile">${fill(catOf(n)[1])}</span>`;
+  }
+  const pathOf = (n) => n.pending ? (n.wantSort ? "정리 요청됨" : PENDING) : [n.category, n.subcategory].filter(Boolean).join(" › ");
+
+  function noteHtml(n, withDay) {
+    const [name, hook] = splitTitle(n.title);
+    const when = n.pending || withDay ? `${dayLabel(dayOf(n.addedAt))} ${timeOf(n.addedAt)}`.trim() : timeOf(n.addedAt);
+    return `<a class="note ${n.pending ? "" : catOf(n)[0]}" href="#" data-id="${esc(n.id)}">
+      ${tileHtml(n)}
+      <span class="note-body">
+        <span class="note-name">${esc(name)}</span>
+        ${hook ? `<span class="note-hook">${esc(hook)}</span>` : ""}
+        <span class="note-meta"><span class="cat-txt">${esc(pathOf(n))}</span> · ${esc(n.type)}</span>
+      </span>
+      <time class="note-time">${esc(when)}</time>
+    </a>`;
+  }
+
+  function tree() {
+    const t = {};
+    for (const n of notes) {
+      if (n.pending) continue;
+      const c = n.category || "미분류";
+      t[c] ??= { count: 0, subs: {} };
+      t[c].count++;
+      if (n.subcategory) t[c].subs[n.subcategory] = (t[c].subs[n.subcategory] || 0) + 1;
+    }
+    return t;
+  }
+  const pendCount = () => notes.filter((n) => n.pending).length;
+
+  function navHtml(t, pc) {
+    const item = (on, cat, sub, tile, name, count, cls = "") =>
+      `<button type="button" class="${cls} ${on ? "on" : ""}" data-cat="${esc(cat)}" data-sub="${esc(sub)}">${tile}<span class="name">${esc(name)}</span><span class="count">${count}</span></button>`;
+    let h = `<button type="button" class="${state.view === "home" ? "on" : ""}" data-view="home"><span class="tile c-etc">${fill(P.house)}</span><span class="name">홈</span></button>`;
+    h += item(state.view === "list" && !state.cat, "", "", `<span class="tile c-etc">${fill(P.tray)}</span>`, "전체", notes.length);
+    if (pc) h += item(state.cat === PENDING, PENDING, "", `<span class="tile c-etc">${LINK}</span>`, PENDING, pc);
+    for (const [c, v] of Object.entries(t).sort()) {
+      h += item(state.cat === c && !state.sub, c, "", "", c, v.count, "section");
+      for (const [s, cnt] of Object.entries(v.subs).sort()) {
+        const [cls, d] = CAT[s] || ["c-etc", P.tray];
+        h += item(state.cat === c && state.sub === s, c, s, `<span class="tile ${cls}">${fill(d)}</span>`, s, cnt);
+      }
+    }
+    return h;
+  }
+
+  function renderNav() {
+    const t = tree(), pc = pendCount(); // 렌더마다 한 번만 센다
+    const h = navHtml(t, pc);
+    $("navSide").innerHTML = h;
+    $("navSheet").innerHTML = h;
+    // 폰 상단 칩: 전체 · 정리 전 · 대분류 (+ 고른 소분류)
+    const chip = (on, cat, sub, label) => `<button type="button" class="chip-btn ${on ? "on" : ""}" data-cat="${esc(cat)}" data-sub="${esc(sub)}">${esc(label)}</button>`;
+    let c = chip(!state.cat, "", "", "전체");
+    if (pc) c += chip(state.cat === PENDING, PENDING, "", `${PENDING} ${pc}`);
+    for (const k of Object.keys(t).sort()) {
+      c += chip(state.cat === k && !state.sub, k, "", k);
+      if (state.cat === k && state.sub) c += chip(true, k, state.sub, state.sub);
+    }
+    $("chips").innerHTML = c;
+    const list = state.view === "list";
+    const on = { home: !list, notes: list && state.cat !== PENDING, pending: list && state.cat === PENDING };
+    for (const b of $("tabbar").querySelectorAll("button")) {
+      b.classList.toggle("on", !!on[b.dataset.tab]);
+      if (b.dataset.tab === "pending") { // 정리 전 항목이 없으면 탭도 숨긴다
+        b.hidden = !pc;
+        b.setAttribute("aria-label", `${PENDING} ${pc}개`);
+        $("pendBadge").textContent = pc;
+      }
+    }
+  }
+
+  function filtered(ignoreTag) {
+    const q = state.q.trim().toLowerCase();
+    return notes.filter((n) => {
+      if (state.cat && (n.category || "미분류") !== state.cat) return false;
+      if (state.sub && n.subcategory !== state.sub) return false;
+      if (!ignoreTag && state.tag && !(n.tags || []).includes(state.tag)) return false;
+      if (q) {
+        const hay = [n.title, n.text, n.summary, n.why, n.category, n.subcategory, n.type, ...(n.tags || []), ...(n.points || [])].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderTags() {
+    const counts = {};
+    for (const n of filtered(true)) for (const t of n.tags || []) counts[t] = (counts[t] || 0) + 1;
+    const list = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    $("tags").innerHTML = list.map(([t]) => `<button type="button" class="tag ${state.tag === t ? "on" : ""}" data-tag="${esc(t)}">${esc(t)}</button>`).join("");
+  }
+
+  function renderList() {
+    const list = filtered();
+    const pends = list.filter((n) => n.pending), rest = list.filter((n) => !n.pending);
+    const label = [state.cat, state.sub, state.tag && "#" + state.tag].filter(Boolean).join(" › ") || "전체";
+    $("metaLine").textContent = `${label} · ${list.length}개`;
+    const showPend = pends.length > 0 && (!state.cat || state.cat === PENDING);
+    $("pending").hidden = !showPend;
+    if (showPend) {
+      $("pendTitle").textContent = `${PENDING} ${pends.length}개`;
+      $("pendList").innerHTML = pends.map((n) => noteHtml(n)).join("");
+    }
+    if (!rest.length) {
+      $("list").innerHTML = showPend ? "" : `<div class="empty">해당하는 노트가 없습니다.</div>`;
+      return;
+    }
+    // 저장한 날짜별로 묶기 (오늘 · 어제 · M월 D일)
+    const groups = new Map();
+    for (const n of rest) {
+      const d = dayOf(n.addedAt);
+      if (!groups.has(d)) groups.set(d, []);
+      groups.get(d).push(n);
+    }
+    $("list").innerHTML = [...groups].map(([d, items]) =>
+      `<section><h2 class="group-label">${esc(dayLabel(d))}</h2><div class="grid">${items.map((n) => noteHtml(n)).join("")}</div></section>`).join("");
+  }
+
+  function actionsHtml(n) {
+    const del = removedCol ? `<button class="btn ghost" type="button" data-act="ask">삭제</button>` : "";
+    if (n.pending) {
+      const sort = inbox ? `<button class="btn grow ${n.wantSort ? "ghost" : ""}" type="button" data-act="sort">${n.wantSort ? "요청 취소" : "정리 요청"}</button>` : "";
+      return sort + del;
+    }
+    const open = n.url ? `<a class="btn grow" href="${esc(n.url)}" target="_blank" rel="noopener">원문 열기${OUT}</a>` : "";
+    return open + del;
+  }
+
+  function openNote(id) {
+    const n = notes.find((x) => x.id === id);
+    if (!n) return;
+    const [name, hook] = splitTitle(n.title);
+    const saved = fmtSaved(n.addedAt);
+    const head = `
+      <div class="grab" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div class="crumb-row ${n.pending ? "" : catOf(n)[0]}">${tileHtml(n, true)}<span><span class="cat-txt">${esc(pathOf(n))}</span> · ${esc(n.type)}${n.pending && saved ? ` · ${esc(saved)}` : ""}</span></div>
+        <button class="round" type="button" data-act="close" aria-label="닫기">${CLOSE}</button>
+      </div>`;
+    let body;
+    if (n.pending) {
+      body = `
+        <div><h2>${esc(n.title)}</h2>${n.url ? `<a class="link" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.url)}</a>` : ""}</div>
+        ${!n.url && n.text ? `<p class="summary">${esc(n.text)}</p>` : ""}
+        ${n.note ? `<div class="why"><h4>왜 저장했나</h4><p>${esc(n.note)}</p></div>` : ""}
+        <div class="info">${n.wantSort ? "다음에 Claude에게 \"정리해\"라고 하면 이 항목을 정리합니다." : "정리 요청을 하면 다음에 Claude에게 \"정리해\"라고 할 때 내용을 확인하고 분류해서 정식 노트로 바꿉니다."}</div>`;
+    } else {
+      body = `
+        <div><h2>${esc(name)}</h2>${hook ? `<p class="hook-lg">${esc(hook)}</p>` : ""}</div>
+        <div class="chips">${(n.tags || []).map((t) => `<span class="chip">${esc(t)}</span>`).join("")}${saved ? `<span class="saved">${esc(saved)} 저장</span>` : ""}</div>
+        ${n.summary ? `<p class="summary">${esc(n.summary)}</p>` : ""}
+        ${n.points?.length ? `<div><h4>핵심 내용</h4><ul class="points">${n.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>` : ""}
+        ${n.why ? `<div class="why"><h4>왜 저장했나</h4><p>${esc(n.why)}</p></div>` : ""}`;
+    }
+    const acts = actionsHtml(n);
+    $("dlgBody").innerHTML = head + body + (acts ? `<div class="actions" id="actRow">${acts}</div>` : "");
+    $("dlg").dataset.id = n.id;
+    $("dlg").showModal();
+  }
+
+  function render() {
+    const kept = allNotes.filter((n) => !removed.has(n.id));
+    // 정리가 끝나 노트로 들어간 링크는 인박스에서 지워지기 전이라도 다시 보이지 않게 함
+    const known = new Set(kept.map((n) => n.url).filter(Boolean));
+    const shownPend = pend.filter((p) => !p.url || !known.has(p.url));
+    notes = [...shownPend, ...kept];
+    if (state.cat === PENDING && !shownPend.length) state.cat = null;
+    renderBulk(shownPend);
+    renderNav();
+    const home = state.view === "home";
+    document.body.classList.toggle("is-home", home);
+    $("home").hidden = !home;
+    if (home) renderHome(); else { renderTags(); renderList(); }
+  }
+
+  // 홈: 맨 위는 Claude가 "정리해" 때 써 둔 브리핑(window.BRIEF), 그 아래로 정리 전 · 최근 저장 · 카테고리
+  const TODAY_FMT = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", weekday: "long" });
+  function weekStart() { // 한국 시간 기준 이번 주 월요일
+    const [y, m, d] = ymd(new Date()).split("-").map(Number);
+    const t = new Date(Date.UTC(y, m - 1, d));
+    t.setUTCDate(d - (t.getUTCDay() + 6) % 7);
+    return t.toISOString().slice(0, 10);
+  }
+  function briefHtml(real, pends) {
+    const B = window.BRIEF;
+    const week = real.filter((n) => dayOf(n.addedAt) >= weekStart()).length;
+    const stats = `<div class="brief-stats"><span><b>${real.length}</b>노트</span><span><b>${week}</b>이번 주</span>${pends.length ? `<span><b>${pends.length}</b>${PENDING}</span>` : ""}</div>`;
+    const label = `<p class="brief-label">${esc(TODAY_FMT.format(new Date()))}${B ? ` · ${esc(B.title || "브리핑")}` : ""}</p>`;
+    if (!B) return `<section class="brief">${label}<h1 class="brief-head">노트 ${real.length}개</h1>${stats}</section>`;
+    const byId = new Map(real.map((n) => [n.id, n]));
+    // 지워진 노트를 가리키면 그 칩만 빠진다
+    const mini = (id) => {
+      const n = byId.get(id); if (!n) return "";
+      return `<a class="mini ${catOf(n)[0]}" href="#" data-id="${esc(n.id)}">${tileHtml(n)}<span>${esc(splitTitle(n.title)[0])}</span></a>`;
+    };
+    const themes = (B.themes || []).map((t) => `<div class="theme"><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>
+      <div class="theme-notes">${(t.ids || []).map(mini).join("")}</div></div>`).join("");
+    const next = (B.next || []).map((x) => {
+      const n = x.id && byId.get(x.id);
+      return `<li>${n ? `<a href="#" data-id="${esc(n.id)}">${esc(x.text)}</a>` : esc(x.text)}</li>`;
+    }).join("");
+    const after = real.filter((n) => (n.addedAt || "").length === 16 && n.addedAt > B.updatedAt).length;
+    return `<section class="brief">
+      ${label}
+      <h1 class="brief-head">${esc(B.headline)}</h1>
+      ${B.body ? `<p class="brief-body">${esc(B.body)}</p>` : ""}
+      ${stats}
+      ${themes ? `<div class="themes">${themes}</div>` : ""}
+      ${next ? `<div class="next"><h3>다음에 해볼 것</h3><ol>${next}</ol></div>` : ""}
+      <p class="brief-foot">${esc(fmtSaved(B.updatedAt))} 정리 기준${after ? ` · 이후 ${after}개 더 저장됨` : ""}</p>
+    </section>`;
+  }
+  function renderHome() {
+    const real = notes.filter((n) => !n.pending), pends = notes.filter((n) => n.pending);
+    const head = (title, go, label) => `<div class="home-head"><h2 class="group-label">${title}</h2>${go ? `<button class="more" type="button" data-go="${go}">${label}</button>` : ""}</div>`;
+
+    let left = "";
+    if (pends.length) {
+      const bulk = $("bulkBtn");
+      left += `<section class="pending">
+        <div class="pending-head"><strong>${PENDING} ${pends.length}개</strong>${bulk.hidden ? "" : `<button class="btn sm" type="button" data-home="bulk">${esc(bulk.textContent)}</button>`}</div>
+        <p class="pending-hint">${esc($("bulkText").textContent)}</p>
+        <div>${pends.slice(0, 2).map((n) => noteHtml(n)).join("")}</div>
+        ${pends.length > 2 ? `<button class="more" type="button" data-go="pending">${pends.length - 2}개 더 보기</button>` : ""}
+      </section>`;
+    }
+    if (real.length) left += `<section>${head("최근 저장", "notes", "전체 보기")}${real.slice(0, 4).map((n) => noteHtml(n, true)).join("")}</section>`;
+
+    const t = tree(), tiles = [];
+    for (const [c, v] of Object.entries(t).sort()) {
+      for (const [s, cnt] of Object.entries(v.subs).sort()) {
+        const [cls, d] = CAT[s] || ["c-etc", P.tray];
+        tiles.push(`<button type="button" class="cat-tile" data-cat="${esc(c)}" data-sub="${esc(s)}"><span class="tile ${cls}">${fill(d)}</span><span class="name">${esc(s)}</span><span class="count">${cnt}</span></button>`);
+      }
+    }
+    const right = tiles.length ? `<section>${head("카테고리")}<div class="cat-grid">${tiles.join("")}</div></section>` : "";
+
+    $("home").innerHTML = briefHtml(real, pends) + `<div class="home-cols"><div class="home-col">${left}</div><div class="home-col">${right}</div></div>`;
+  }
+
+  // 정리 전 항목을 한 번에 정리 요청하는 버튼. 다 요청됐으면 채팅에서 할 일을 안내한다.
+  let bulkTodo = [], bulkBusy = false, bulkFailed = false;
+  function renderBulk(shownPend) {
+    bulkTodo = shownPend.filter((p) => !p.wantSort);
+    if (!bulkTodo.length) bulkFailed = false;
+    if (bulkBusy) return;
+    $("bulkBtn").hidden = !bulkTodo.length || !inbox;
+    $("bulkBtn").disabled = false;
+    $("bulkBtn").textContent = bulkFailed ? "일부 실패, 다시 누르기" : "전부 정리 요청";
+    $("bulkText").textContent = bulkTodo.length
+      ? `아직 정리 요청 전인 항목이 ${bulkTodo.length}개 있습니다.`
+      : `모두 정리 요청됨. 채팅에서 "정리해"라고 하면 정리됩니다.`;
+  }
+  $("bulkBtn").addEventListener("click", async () => {
+    if (!inbox || !bulkTodo.length) return;
+    const btn = $("bulkBtn");
+    bulkBusy = true; btn.disabled = true; btn.textContent = "요청하는 중…";
+    const results = await Promise.allSettled(bulkTodo.map((p) => inbox.doc(p.docId).update({ wantSort: true })));
+    // 실패 여부는 상태로 남겨서, 이후 스냅샷이 render()를 다시 불러도 안내가 지워지지 않게 한다.
+    bulkFailed = results.some((r) => r.status === "rejected");
+    bulkBusy = false;
+    render();
+  });
+
+  $("dlgBody").addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-act]");
+    if (!btn) return;
+    const act = btn.dataset.act;
+    const id = $("dlg").dataset.id;
+    const n = notes.find((x) => x.id === id);
+    const row = $("actRow");
+    if (act === "close") {
+      $("dlg").close();
+    } else if (act === "ask") {
+      row.innerHTML = `<span class="q">${n?.pending ? "이 항목을" : "이 노트를"} 삭제할까요?</span>
+        <button class="btn grow" type="button" data-act="cancel">취소</button>
+        <button class="btn ghost grow" type="button" data-act="del">삭제</button>`;
+    } else if (act === "cancel") {
+      row.innerHTML = actionsHtml(n);
+    } else if (act === "del") {
+      btn.disabled = true;
+      try {
+        if (n?.pending) await inbox.doc(n.docId).delete();
+        else { await removedCol.doc(id).set({ removedAt: new Date().toISOString() }); removed.add(id); }
+        $("dlg").close(); render();
+      } catch {
+        row.innerHTML = `<span class="q">삭제하지 못했습니다. 다시 시도해 주세요.</span>${actionsHtml(n)}`;
+      }
+    } else if (act === "sort" && n?.pending) {
+      btn.disabled = true;
+      try { await inbox.doc(n.docId).update({ wantSort: !n.wantSort }); $("dlg").close(); }
+      catch { btn.disabled = false; btn.textContent = "실패, 다시 누르기"; }
+    }
+  });
+
+  function pick(cat, sub) {
+    state.view = "list"; state.cat = cat || null; state.sub = sub || null; state.tag = null;
+    render();
+  }
+  function goHome() {
+    state.view = "home"; state.cat = state.sub = state.tag = null;
+    setSearch(false); render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  const onPick = (e) => {
+    const v = e.target.closest("button[data-view]"), b = e.target.closest("button[data-cat]");
+    if (!v && !b) return;
+    if ($("catDlg").open) $("catDlg").close();
+    if (v) { goHome(); return; }
+    const fromHome = state.view === "home";
+    pick(b.dataset.cat, b.dataset.sub);
+    if (fromHome) window.scrollTo({ top: 0 });
+  };
+  $("home").addEventListener("click", onPick);
+  // 홈의 "더 보기"·태그·정리 요청 버튼
+  $("home").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-go], [data-tag], [data-home]"); if (!b) return;
+    if (b.dataset.home === "bulk") {
+      b.disabled = true; b.textContent = "요청하는 중…";
+      $("bulkBtn").click();
+      return;
+    }
+    if (b.dataset.tag) { pick("", ""); state.tag = b.dataset.tag; render(); }
+    else pick(b.dataset.go === "pending" ? PENDING : "", "");
+    window.scrollTo({ top: 0 });
+  });
+  $("navSide").addEventListener("click", onPick);
+  $("navSheet").addEventListener("click", onPick);
+  $("chips").addEventListener("click", onPick);
+  $("tags").addEventListener("click", (e) => {
+    const b = e.target.closest(".tag"); if (!b) return;
+    state.tag = state.tag === b.dataset.tag ? null : b.dataset.tag; render();
+  });
+  document.querySelector(".main").addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-id]"); if (!a) return;
+    e.preventDefault(); openNote(a.dataset.id);
+  });
+  $("q").addEventListener("input", (e) => {
+    state.q = e.target.value;
+    if (state.view === "home") { state.view = "list"; render(); } else { renderTags(); renderList(); }
+  });
+  $("menuBtn").addEventListener("click", () => $("catDlg").showModal());
+  // 검색창은 목록 맨 위에 있으므로 열 때 위로 올린다. 닫으면 검색어도 지워서 숨은 필터가 남지 않게 한다.
+  function setSearch(on) {
+    document.body.classList.toggle("show-search", on);
+    $("searchBtn").setAttribute("aria-label", on ? "검색 닫고 지우기" : "검색 열기");
+    if (on) {
+      if (state.view === "home") { state.view = "list"; render(); } // 홈에서는 노트 목록으로 넘어가서 검색한다
+      window.scrollTo({ top: 0 }); $("q").focus();
+    }
+    else if (state.q) { state.q = ""; $("q").value = ""; renderTags(); renderList(); }
+  }
+  $("searchBtn").addEventListener("click", () => setSearch(!document.body.classList.contains("show-search")));
+  $("tabbar").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-tab]"); if (!b) return;
+    if (b.dataset.tab === "cats") { $("catDlg").showModal(); return; }
+    if (b.dataset.tab === "home") { goHome(); return; }
+    if (b.dataset.tab === "notes") setSearch(false);
+    pick(b.dataset.tab === "pending" ? PENDING : "", "");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  // 시트 바깥(배경)을 누르거나 닫기 버튼을 누르면 닫는다
+  for (const d of document.querySelectorAll("dialog.sheet")) {
+    d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
+  }
+
+  const notices = {};
+  const notice = (key, t) => {
+    if (t) notices[key] = t; else delete notices[key];
+    const all = Object.values(notices);
+    $("notice").hidden = !all.length; $("notice").textContent = all.join(" ");
+  };
+
+  render();
+
+  // 담아두기: claude.ai에서 열었을 때만 db에 저장. 로컬 파일로 열면 숨김.
+  (async () => {
+    const db = await (window.claude?.use?.("db") ?? null);
+    if (!db) return;
+    inbox = db.collection("inbox");
+    removedCol = db.collection("removed");
+    $("quickForm").hidden = false;
+    $("addBtn").hidden = false;
+    const openCapture = () => {
+      $("inText").value = $("quickText").value.trim();
+      $("inSort").checked = false; $("inMsg").textContent = "";
+      $("inboxDlg").showModal(); $("inText").focus();
+    };
+    $("addBtn").addEventListener("click", openCapture);
+    $("capMore").addEventListener("click", openCapture);
+
+    removedCol.onSnapshot((snap) => {
+      removed.clear(); snap.docs.forEach((d) => removed.add(d.id)); render();
+    }, () => notice("removed", "삭제 기록을 불러오지 못해서, 지운 노트가 다시 보일 수 있습니다. 페이지를 새로고침해 주세요."));
+
+    let loaded = false;
+    const timer = setTimeout(() => { if (!loaded) notice("inbox", "담아둔 항목을 아직 불러오지 못했습니다. 보이는 목록이 최신이 아닐 수 있습니다."); }, 10000);
+    inbox.orderBy("createdAt", "desc").onSnapshot((snap) => {
+      if (!snap.metadata.fromCache) { loaded = true; clearTimeout(timer); notice("inbox", ""); }
+      pend = snap.docs.map((d) => toPendingNote(d.id, d.data()));
+      render();
+    }, () => { clearTimeout(timer); notice("inbox", "담아둔 항목을 불러오지 못했습니다. 페이지를 새로고침해 주세요."); });
+
+    const save = (text, note, wantSort) => inbox.add({ text, note, createdAt: new Date().toISOString(), wantSort });
+    const failMsg = (err) => err?.code === "quota_exceeded" ? "저장 공간이 가득 찼습니다. Claude에게 정리를 요청하세요." : "저장하지 못했습니다. 다시 시도해 주세요.";
+
+    $("quickForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = $("quickText").value.trim();
+      if (!text) return;
+      const send = $("quickForm").querySelector(".send");
+      send.disabled = true;
+      try { await save(text, "", false); $("quickText").value = ""; notice("quick", ""); }
+      catch (err) { notice("quick", failMsg(err)); }
+      finally { send.disabled = false; }
+    });
+
+    $("inboxForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = $("inText").value.trim();
+      if (!text) return;
+      $("inBtn").disabled = true;
+      try {
+        await save(text, $("inNote").value.trim(), $("inSort").checked);
+        $("inText").value = ""; $("inNote").value = ""; $("quickText").value = "";
+        $("inMsg").textContent = ""; $("inboxDlg").close();
+      } catch (err) {
+        $("inMsg").textContent = failMsg(err);
+      } finally { $("inBtn").disabled = false; }
+    });
+  })();
+</script>
